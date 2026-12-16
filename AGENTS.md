@@ -1,6 +1,6 @@
-# Archivio — regole di progetto
+# Boudoir Archive — regole di progetto
 
-Sito pubblico dell'archivio. Leggi questo file prima di modificare il codice. I dettagli stanno in `docs/strumenti.md` e `docs/design.md`.
+Sito pubblico della boutique Boudoir Archive. Leggi questo file prima di modificare il codice. I dettagli stanno in `docs/design.md`, `docs/strumenti.md` e `docs/piano.md`. Il piano dice in che fase siamo: non lavorare oltre la fase corrente.
 
 ## Stack
 
@@ -13,8 +13,8 @@ Sito pubblico dell'archivio. Leggi questo file prima di modificare il codice. I 
 ## Stile
 
 - Interfaccia in italiano. `lang="it"`.
-- È un catalogo editoriale di capi, non una dashboard operativa.
-- Segui `docs/design.md`: carta calda, inchiostro quasi nero, un solo accento. Titoli in serif, dati in sans.
+- È un catalogo editoriale di capi vintage e di designer, non una dashboard operativa. Per ora la vendita è una simulazione (vedi `docs/design.md`).
+- Colori, caratteri, foto e movimento: segui `docs/design.md`. È l'unica fonte; non ripeterne le regole qui.
 - Movimento breve e leggibile. Con `prefers-reduced-motion: reduce` Lenis e GSAP restano fermi.
 - Il repository GitHub è pubblico. Non committare segreti, prezzi minimi, motivazioni di prezzo, log interni o note di trattativa.
 

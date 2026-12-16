@@ -1,6 +1,6 @@
 # Strumenti
 
-Setup iniziale del sito Archivio. Versioni risolte al primo install.
+Setup iniziale del sito Boudoir Archive. Versioni risolte al primo install.
 
 | Pezzo | Pacchetto | Versione | A cosa serve |
 |---|---|---|---|

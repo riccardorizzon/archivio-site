@@ -1,1 +1,83 @@
 @import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+@font-face {
+	font-family: "Newsreader";
+	src: url("/fonts/newsreader-latin-opsz-normal.woff2") format("woff2");
+	font-weight: 200 800;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Roboto Mono";
+	src: url("/fonts/roboto-mono-latin-wght-normal.woff2") format("woff2");
+	font-weight: 100 700;
+	font-style: normal;
+	font-display: swap;
+}
+
+@theme {
+	--font-serif: "Newsreader", Georgia, serif;
+	--font-mono: "Roboto Mono", ui-monospace, monospace;
+	--color-carta: #f5f4ef;
+	--color-inchiostro: #1c1915;
+	--color-grafite: #5c564c;
+	--color-vermiglio: #e44c2a;
+	--color-blu: #2e5bff;
+	--color-filo: #dcd9d0;
+}
+
+@layer base {
+	html {
+		background-color: var(--color-carta);
+		color: var(--color-inchiostro);
+		font-family: var(--font-serif);
+		-webkit-font-smoothing: antialiased;
+		text-rendering: optimizeLegibility;
+	}
+	h1,
+	h2,
+	h3 {
+		font-family: var(--font-serif);
+		font-weight: 400;
+		text-wrap: balance;
+	}
+	:focus-visible {
+		outline: 2px solid var(--color-vermiglio);
+		outline-offset: 3px;
+	}
+	::selection {
+		background-color: var(--color-vermiglio);
+		color: var(--color-carta);
+	}
+	html:has(dialog[open]) {
+		overflow: hidden;
+	}
+}
+
+@utility etichetta {
+	font-family: var(--font-mono);
+	font-size: 0.6875rem;
+	text-transform: uppercase;
+	letter-spacing: 0.2em;
+	font-weight: 500;
+}
+
+@utility segnaposto {
+	display: inline-block;
+	font-family: var(--font-mono);
+	font-size: 0.6875rem;
+	text-transform: uppercase;
+	letter-spacing: 0.14em;
+	color: var(--color-inchiostro);
+	border: 1px dashed var(--color-vermiglio);
+	padding: 0.375rem 0.625rem;
+	border-radius: 2px;
+}
+
+/* Marca un elemento che sostituisce un asset mancante (es. il wordmark al posto del logo). */
+[data-segnaposto] {
+	outline: 1px dashed var(--color-vermiglio);
+	outline-offset: 6px;
+}

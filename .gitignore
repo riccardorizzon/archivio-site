@@ -22,3 +22,8 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# schizzi e riferimenti privati (la cartella ha uno spazio finale nel nome)
+/reference\ /
+# snapshot e screenshot dei controlli nel browser
+/.playwright-mcp/

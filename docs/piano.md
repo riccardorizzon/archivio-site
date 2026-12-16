@@ -1,0 +1,151 @@
+# Piano di lavoro — Boudoir Archive
+
+Stato: **Fase 1 bis — identità**. Guscio con logo, foto d'apertura, colori e caratteri del marchio, in attesa della tua revisione.
+
+Da confermare con gli screenshot di questo giro (punti rimandati il 17/12 all'arrivo dei materiali):
+1. Header su mobile: lente a sinistra (logo più grande) o a destra come nello schizzo (logo più piccolo).
+2. Colori e caratteri proposti in `docs/design.md`, numerazione delle sezioni (01, 02, 03).
+3. Header sopra la foto d'apertura o dopo; logo a due colori o color carta sulla foto; logo centrato (copre la modella) o spostato.
+Fonte: due schizzi in `reference /`. La cartella ha uno spazio finale nel nome ed è esclusa da git.
+
+## Decisioni prese (16/12/2026)
+
+| Tema | Decisione |
+|---|---|
+| Direzione | Lo schizzo prevale (16/12). Il 17/12, all'arrivo del logo, colori e caratteri sono passati a una proposta presa dal marchio (vedi `design.md`, Superficie), da confermare |
+| Vendita | Simulazione, opzione A (17/12): carrello finto nel browser, nessun servizio esterno, checkout dimostrativo che non incassa. Sostituibile in seguito con Stripe o Shopify |
+| Vendi a noi, Chi siamo | Sia sezioni della home sia pagine proprie (17/12) |
+| Lingua | Italiano. Menu: Home, Abbigliamento, Designer, Vendi a noi, Chi siamo |
+| Nome | Boudoir Archive |
+| Materiali | In `reference /` (esclusa da git): logo PNG, foto d'apertura, foto per Chi siamo, tre screenshot del profilo Instagram. Entrano in `src/assets/` solo puliti (vedi `docs/design.md`, Foto). Mancano: foto dei capi, SVG del logo, nomi dei caratteri del marchio. Il numero WhatsApp arriva in P4 |
+
+## Lo schizzo, blocco per blocco
+
+| # | Blocco | Cosa dice lo schizzo | Strumento previsto | Da decidere |
+|---|---|---|---|---|
+| 1 | Caricamento | "Pagina di caricamento con effetto tenda" | Timeline GSAP, una volta per sessione, saltata con `prefers-reduced-motion` | Durata, colore della tenda, logo sulla tenda o no |
+| 2 | Apertura | "Immagine come sfondo, logo centrale" | `<Image>` di Astro e logo SVG | Foto, file del logo |
+| 3 | Header + Nuovi arrivi | Menu a sinistra, logo al centro, a destra cerca, area personale e carrello. Riga di 4 capi con freccia › | Header in `.astro`; riga in CSS scroll-snap | Cosa fanno le tre icone; dati dei capi |
+| 4 | Vendi a noi | Per intercettare chi vuole vendere. Perché vendere a voi: autenticazione e valutazione. Bottone "scrivi qui" che apre WhatsApp | Link `wa.me` | Numero, messaggio precompilato, sezione o pagina dedicata |
+| 5 | About us | Storia e team di Boudoir | Markup Astro | Testi, foto del team |
+| 6 | Rimani in contatto | Form per news, offerte esclusive, eventi. Sotto, footer a 4 colonne | Form HTML verso un servizio esterno | Servizio, testo del consenso privacy, contenuto delle colonne |
+| 7 | Menu a tendina | Home, Clothing ›, Designers, Sell to us, About us | `<dialog>` nativo con piccolo script | Sottocategorie di Clothing, elenco designer |
+| 8 | Riquadro vuoto (foglio 2, in fondo) | Nessuna nota | — | Che cos'è |
+
+## Fasi
+
+Ogni fase finisce con screenshot desktop, mobile e a movimento ridotto, poi con l'anteprima su `localhost:4321`. Si passa alla fase dopo solo con la tua conferma.
+
+| Fase | Contenuto |
+|---|---|
+| P0 | Valutazione degli strumenti, decisioni di fondo, questo piano |
+| P1 | Guscio: `docs/design.md` allineato alle decisioni, `lang="it"`, colori e font, layout, header con icone segnaposto, menu a tendina, pagine vuote per ogni voce |
+| P2 | Apertura con immagine e logo, poi la tenda di caricamento |
+| P3 | Nuovi arrivi e simulazione di vendita: schede capo, carrello, checkout dimostrativo |
+| P4 | Vendi a noi |
+| P5 | About us, Rimani in contatto, footer |
+| P6 | Rifinitura: revisione di gusto, accessibilità, peso della pagina |
+| P7 | Pubblicazione: hosting e dominio |
+
+## Squadra di agenti
+
+| Ruolo | Modello | Compiti |
+|---|---|---|
+| Regia | Opus | Decisioni di design, specifiche, revisione di ogni modifica, sintesi |
+| Implementazione | Sonnet | Un blocco alla volta, da una specifica scritta, solo sui file indicati |
+| Verifica | Haiku | Controlli in sola lettura: repository, licenze, link, documentazione |
+
+Gli agenti che leggono lavorano in parallelo. Quelli che scrivono uno alla volta, con un solo dev server acceso.
+
+## Segnaposto aperti
+
+Restano visibili in pagina come `[SEGNAPOSTO: …]` finché non arrivano i contenuti veri.
+
+- SVG del logo e nomi dei caratteri del marchio (serif delle copertine, mono della tagline)
+- Foto dei capi per "Nuovi arrivi": ne servono 4 vere. I dati restano provvisori, presi dalle didascalie Instagram e marcati come tali
+- Messaggio WhatsApp precompilato (il numero arriva in P4)
+- Cerca e area personale: comportamento nella simulazione
+- Testi di "Vendi a noi" e "About us", foto del team
+- Sottocategorie di Clothing, elenco Designers
+- Servizio newsletter e testo del consenso privacy
+- Contenuto delle 4 colonne del footer
+- Riquadro 8 del foglio 2
+
+## Strumenti
+
+Valutati il 16/12/2026 da tre agenti in sola lettura (Haiku per le repository, due Sonnet per movimento e commercio). Le affermazioni che decidono il codice le ho ricontrollate sui pacchetti installati.
+
+### Cosa usiamo, blocco per blocco
+
+Nessuna dipendenza nuova per costruire i blocchi 1–7.
+
+Le righe 1 e 2 valgono **solo se lo schizzo prevale** su `docs/design.md`, che oggi vieta hero a tutto schermo, foto e GSAP fuori dalle schede. Prima che qualunque agente scriva codice, `design.md` e `AGENTS.md` vengono riscritti secondo le tue risposte.
+
+| Blocco | Scelta | Perché, e cosa scartiamo |
+|---|---|---|
+| Font | `@font-face` in `global.css` più `@theme` di Tailwind. I file woff2 latin di Newsreader e Roboto Mono stanno in `public/fonts/` (licenza OFL), con preload nel layout | È il caricamento esplicito che chiede `design.md`. Niente CDN Google, quindi nessuna chiamata a terzi (GDPR). Se compare spostamento del layout, si passa all'API `fonts` di Astro 7, che è stabile e verificata nel pacchetto |
+| 1 · Tenda (se lo schizzo prevale) | Timeline GSAP su due pannelli fissi, circa 0,9 s. Parte solo alla prima visita della sessione: uno script inline in `<head>` controlla `sessionStorage`. Con movimento ridotto o senza JS la tenda non compare. Un CSS di riserva la toglie dopo 2,5 s | GSAP è già installato ed è gratuito anche per uso commerciale, plugin compresi ([gsap.com/pricing](https://gsap.com/pricing/)). reanimate serve solo se mi porti una registrazione di una tenda che ti piace |
+| 2 · Apertura (se lo schizzo prevale) | `<Image>` di Astro con `fetchpriority="high"`, logo SVG | Niente WebGL né shader: troppo pesanti per il Mac da 8 GB e lontani dal tono |
+| 3 · Header | Componente `.astro`, icone Lucide copiate come SVG (licenza ISC) | Nessun pacchetto di icone |
+| 3 · Nuovi arrivi | CSS scroll-snap più due bottoni con `scrollBy` | Nessuna libreria di carousel. Lenis gestisce solo lo scroll verticale, quindi la riga orizzontale resta nativa |
+| 4 · Vendi a noi | Link `https://wa.me/<numero>?text=…` con `encodeURIComponent` | Nessuno script di Meta in pagina |
+| 6 · Newsletter | `<form>` HTML che invia a un servizio esterno, con double opt-in e consenso privacy | Candidati: MailerLite (dati in UE, 250 iscritti gratis) e Buttondown (POST semplice e double opt-in di default, 100 iscritti gratis). Si decide in P5 |
+| 7 · Menu | `<dialog>` nativo con `showModal()`, apertura in CSS (`@starting-style`), sottomenu Clothing con `<details>`. Si chiamano `lenis.stop()` e `lenis.start()` sull'evento `close` | Nessuna isola React, niente Radix né shadcn. Esc e il resto della pagina reso inerte vengono gratis dal browser |
+| Scroll | Lenis con lo snippet ufficiale per ScrollTrigger (`gsap.ticker`, `lagSmoothing(0)`). Con movimento ridotto **non si crea** | Lenis 1.3.31 di default (`respectReducedMotion: true`) resta attivo e toglie solo la fluidità, mentre la regola del progetto vuole lo scroll nativo |
+| Cambio pagina | Nessun router: al massimo le view transition native del browser | Barba, Swup e `<ClientRouter />` costano reinizializzazioni di GSAP e Lenis per un sito che è quasi tutto una home |
+| Ricerca | Segnaposto. Col catalogo vero: filtro in pagina su un JSON generato in build; Pagefind se arrivano pagine editoriali | Nessuna dipendenza finché non ci sono dati |
+| Hosting (P7) | Cloudflare o Netlify, entrambi gratuiti | **Vercel Hobby è escluso**: i termini lo limitano all'uso personale e non commerciale ([§4](https://vercel.com/legal/terms#4-hobby-plan)). Per una boutique servirebbe Vercel Pro, a pagamento |
+
+### Commercio: decisione aperta
+
+| Scenario | Strumento | Costo | Venduto automatico | Area personale |
+|---|---|---|---|---|
+| Solo catalogo | Bottone "Chiedi su WhatsApp" o link al marketplace | €0 | No, si segna a mano nei dati | No |
+| Piccolo shop | Stripe Payment Link per capo, con limite di 1 pagamento | €0 + 1,5% + €0,25 per carte UE | Il link si chiude da solo; il badge sul sito va aggiornato | No |
+| Shop vero | Shopify (Buy Button o Storefront API) | da €19/mese con pagamento annuale | Sì | Sì |
+
+Snipcart (20 $/mese, account inclusi) è l'alternativa leggera a Shopify. Il sito resta statico in tutti e tre gli scenari.
+
+### Skill AI per Claude Code: nessuna installata
+
+Installarne una porta codice di terzi nella tua configurazione di Claude, quindi la installo solo con il tuo via libero, quando serve.
+
+| Skill | Licenza | Cosa installa | Verdetto |
+|---|---|---|---|
+| gsap-skills (greensock) | MIT | Solo markdown | **Sì, in P2**: basso rischio, guida chi scrive la tenda |
+| unslop (heydamir) | CC-BY-4.0 | SKILL.md + 3 script, Playwright | **Sì, in P6**: revisione di gusto sul sito finito |
+| stop-slop (hardikpandya) | MIT | Solo markdown | **Sì, in P4–P5**: per i testi di Vendi a noi e About |
+| Impeccable (pbakaus) | Apache-2.0 | Skill + hook che scansiona da solo ogni file UI modificato | Alternativa a unslop, non tutte e due: si sovrappongono. L'hook automatico è invasivo |
+| taste-skill (Leonxlnx) | MIT | Molti asset JS, `install.sh`, Node 22+ e Chrome | Facoltativa: la direzione artistica arriva dai tuoi riferimenti |
+| reanimate (NiazMorshed2007) | MIT | Bun, scarica ffmpeg e Chromium (~250 MB) | Solo se registri una tenda di riferimento. Pesante sul Mac da 8 GB |
+| UI/UX Pro Max | MIT | Script Python | No: palette generiche, e decine di fork con lo stesso nome |
+| rea-video, replica-skill, frontend-slides, diagram-design | varie | Python e altro | No: video, cloni di app, presentazioni e diagrammi non servono a questo sito |
+
+Nelle repository lette non ci sono installer `curl | bash` né codice offuscato.
+
+### Scartati, una riga ciascuno
+
+- **Altre librerie di animazione** (Motion, Anime.js, Theatre.js): doppiano GSAP.
+- **Locomotive Scroll**: è costruito su Lenis, e `AGENTS.md` vieta una seconda libreria di scroll.
+- **LottieFiles, Rive, Remotion**: nello schizzo non ci sono animazioni vettoriali né video.
+- **3D e shader** (Three.js, React Three Fiber, drei, Spline, OGL, curtains.js, Paper Shaders, Shadergradient, Unicorn Studio, Vanta, tsParticles, cobe): pesanti e decorativi.
+- **Kit di componenti** (Magic UI, Aceternity, React Bits, Motion Primitives, Hover.dev, shadcn, Radix):
+  - portano una seconda estetica o il pacchetto `motion`;
+  - i pezzi di Magic UI vicini a questo schizzo sono marquee in loop, gradienti o vetro smerigliato: fuori tono per una boutique editoriale, qualunque sia la direzione scelta;
+  - Blur Fade si riscrive in 5 righe di GSAP.
+- **Generatori esterni** (v0, Lovable, Bolt, Framer, screenshot-to-code): lavorano fuori dal codice di questo progetto.
+- **Next.js**: è un altro stack rispetto ad Astro, già scelto.
+
+### Da usare a mano
+
+- **Pannello Animazioni di Chrome DevTools**: per regolare le curve della tenda.
+- **Wappalyzer**: per capire come sono fatti i siti di riferimento.
+- **Gallerie** (Awwwards, Recent, SiteInspire, Minimal Gallery, Codrops): per scegliere 2–3 riferimenti.
+- **Cloudflare Registrar**: per il dominio in P7.
+
+## Note tecniche per le fasi successive
+
+- P2: con l'arrivo di ScrollTrigger, `src/scripts/scroll.ts` passa da `autoRaf: true` a Lenis guidato da `gsap.ticker` (snippet ufficiale: `lenis.on('scroll', ScrollTrigger.update)`, `gsap.ticker.add(t => lenis.raf(t * 1000))`, `gsap.ticker.lagSmoothing(0)`). Altrimenti girano due cicli di frame.
+- P3: verificare che lo swipe orizzontale col trackpad sulla riga Nuovi arrivi non venga intercettato da Lenis.
+- P3: card a polaroid con didascalia mono; dati in `src/data/` con i campi del cartellino. Capi provvisori dalle didascalie Instagram, per esempio "Azzedine Alaïa, Autumn/Winter 1983, Lambskin bolero & skirt set" e "Gucci by Tom Ford, Fall/Winter 1997, Mary Jane pumps".
+- P6: favicon ricavata dal logo.

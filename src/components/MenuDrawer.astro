@@ -1,0 +1,114 @@
+---
+const corrente = Astro.url.pathname.replace(/\/$/, '') || '/';
+const voce = 'transition-colors duration-150 hover:text-vermiglio aria-[current=page]:text-vermiglio';
+const attuale = (href: string) => (corrente === href ? 'page' : undefined);
+---
+
+<!-- Icone: Lucide (ISC; alcune da Feather, MIT). Testo delle licenze in docs/licenze.md -->
+<dialog id="menu" aria-label="Menu" data-lenis-prevent class="m-0 h-svh max-h-none w-[min(24rem,88vw)] max-w-none border-r border-filo bg-carta p-0 text-inchiostro">
+	<div class="h-full overflow-y-auto px-6 py-5 md:px-8">
+		<div class="flex items-center justify-between">
+			<p class="etichetta">Menu</p>
+			<button type="button" data-menu-close aria-label="Chiudi il menu" class="-mr-3 inline-flex size-11 items-center justify-center transition-colors duration-150 hover:text-vermiglio">
+				<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+			</button>
+		</div>
+		<nav aria-label="Principale" class="mt-10">
+			<ul class="flex flex-col gap-6 font-serif text-[2rem] leading-tight">
+				<li><a href="/" aria-current={attuale('/')} class={voce}>Home</a></li>
+				<li>
+					<details>
+						<summary class={`flex cursor-pointer items-center justify-between ${voce}`}>
+							Abbigliamento
+							<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+						</summary>
+						<ul class="mt-4 flex flex-col gap-3 font-mono text-[0.8125rem] uppercase tracking-[0.14em] leading-normal">
+							<li><a href="/abbigliamento" aria-current={attuale('/abbigliamento')} class={voce}>Tutto l’abbigliamento</a></li>
+							<li><span class="segnaposto">Segnaposto · sottocategorie</span></li>
+						</ul>
+					</details>
+				</li>
+				<li><a href="/designer" aria-current={attuale('/designer')} class={voce}>Designer</a></li>
+				<li><a href="/vendi-a-noi" aria-current={attuale('/vendi-a-noi')} class={voce}>Vendi a noi</a></li>
+				<li><a href="/chi-siamo" aria-current={attuale('/chi-siamo')} class={voce}>Chi siamo</a></li>
+			</ul>
+		</nav>
+	</div>
+</dialog>
+
+<style>
+	summary {
+		list-style: none;
+	}
+	summary::-webkit-details-marker {
+		display: none;
+	}
+	summary svg {
+		transition: rotate 200ms ease;
+	}
+	details[open] > summary svg {
+		rotate: 90deg;
+	}
+
+	dialog {
+		translate: -100% 0;
+		transition:
+			translate 300ms cubic-bezier(0.2, 0.7, 0.2, 1),
+			overlay 300ms allow-discrete,
+			display 300ms allow-discrete;
+	}
+	dialog[open] {
+		translate: 0;
+	}
+	@starting-style {
+		dialog[open] {
+			translate: -100% 0;
+		}
+	}
+
+	dialog::backdrop {
+		background: rgb(28 25 21 / 0.35);
+		opacity: 0;
+		transition:
+			opacity 300ms,
+			overlay 300ms allow-discrete,
+			display 300ms allow-discrete;
+	}
+	dialog[open]::backdrop {
+		opacity: 1;
+	}
+	@starting-style {
+		dialog[open]::backdrop {
+			opacity: 0;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		dialog,
+		dialog::backdrop,
+		summary svg {
+			transition: none;
+		}
+	}
+</style>
+
+<script>
+	import { lenis } from '../scripts/scroll';
+	const dialog = document.getElementById('menu') as HTMLDialogElement;
+	const opener = document.querySelector<HTMLButtonElement>('[data-menu-open]')!;
+	opener.addEventListener('click', () => {
+		dialog.showModal();
+		opener.setAttribute('aria-expanded', 'true');
+		lenis?.stop();
+	});
+	dialog.querySelector('[data-menu-close]')!.addEventListener('click', () => dialog.close());
+	dialog.addEventListener('click', (e) => {
+		if (e.target === dialog) dialog.close();
+	});
+	// 'close' scatta anche con Esc: qui si ripristinano scroll e focus.
+	dialog.addEventListener('close', () => {
+		opener.setAttribute('aria-expanded', 'false');
+		lenis?.start();
+		opener.focus();
+	});
+</script>

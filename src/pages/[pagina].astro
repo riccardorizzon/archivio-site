@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+
+// Quando una pagina ha un file suo, togliere qui la sua voce.
+export function getStaticPaths() {
+	return [
+		{ params: { pagina: 'abbigliamento' }, props: { titolo: 'Abbigliamento', fase: 'Fase 3' } },
+		{ params: { pagina: 'designer' }, props: { titolo: 'Designer', fase: 'da pianificare' } },
+		{ params: { pagina: 'vendi-a-noi' }, props: { titolo: 'Vendi a noi', fase: 'Fase 4' } },
+		{ params: { pagina: 'chi-siamo' }, props: { titolo: 'Chi siamo', fase: 'Fase 5' } },
+		{ params: { pagina: 'cerca' }, props: { titolo: 'Cerca', fase: 'da pianificare' } },
+		{ params: { pagina: 'area-personale' }, props: { titolo: 'Area personale', fase: 'Fase 3, simulazione' } },
+		{ params: { pagina: 'carrello' }, props: { titolo: 'Carrello', fase: 'Fase 3, simulazione' } },
+	];
+}
+
+const { titolo, fase } = Astro.props;
+---
+
+<Base title={titolo}>
+	<section class="mx-auto max-w-[90rem] px-5 py-16 md:px-10 md:py-24">
+		<h1 class="text-5xl md:text-6xl">{titolo}</h1>
+		<p class="segnaposto mt-6">Segnaposto · pagina in arrivo — {fase}</p>
+	</section>
+</Base>

@@ -1,35 +1,80 @@
-# Note di design
+# Note di design — Boudoir Archive
 
-Archivio pubblico dei capi. Il tono è quello di un inventario stampato, non di un negozio generico e non di un pannello di gestione.
+Boutique di capi vintage e di designer. Il tono è quello di un catalogo editoriale stampato: pochi elementi, molta carta, foto vere. Non è un negozio generico e non è un pannello di gestione.
+
+La struttura della pagina viene dagli schizzi del 16/12/2026 (vedi `docs/piano.md`, blocchi 1–8).
 
 ## Cosa si vede
 
-- Elenco dei capi consultabile: titolo, marca, categoria, taglia, colore, condizioni, prezzo, stato, link all'annuncio quando esiste.
-- Una scheda per capo, con gli stessi campi e nient'altro.
-- Lingua italiana.
+- Tenda di caricamento, poi apertura a tutto schermo con foto e logo centrale. Solo in home.
+- Header: menu a sinistra, logo al centro, a destra cerca, area personale e carrello.
+- Nuovi arrivi, Vendi a noi, Chi siamo, Rimani in contatto, footer.
+- Scheda del capo: gli stessi campi del cartellino del negozio, nell'ordine del cartellino: marca, anno, collezione, descrizione, taglia, composizione, condizioni, nota, prezzo. In più foto e stato (disponibile, venduto). Nient'altro.
+- Card del capo nelle liste: la polaroid dei post Instagram. Foto in cornice chiara, sotto una didascalia mono maiuscola: marca in grassetto, poi stagione e anno, poi il nome del capo.
+- Lingua italiana, `lang="it"`. Voci del menu: Home, Abbigliamento, Designer, Vendi a noi, Chi siamo.
 
-I dati arrivano dall'archivio esistente. In questa fase il sito è solo la struttura: il catalogo non è ancora importato.
+## Vendita: simulazione
+
+Per ora la vendita è una simulazione (decisa il 17/12/2026, opzione A): carrello finto nel browser, senza servizi esterni. Il checkout non incassa nulla e lo dice in pagina. Il codice del carrello sta in un punto solo, così si potrà sostituire con Stripe o Shopify senza toccare le pagine.
 
 ## Cosa non si pubblica
 
-Il repository è pubblico. Restano fuori prezzo minimo, motivazione del prezzo, comparabili, note "da confermare", log di attività e stati interni di lavorazione. In pagina conta la scheda del capo, non il processo di vendita.
+La repository è pubblica. Restano fuori:
+- prezzo minimo, motivazione del prezzo, comparabili, note "da confermare";
+- log di attività e stati interni di lavorazione;
+- i metadati delle foto: ogni immagine entra nel progetto senza EXIF né posizione GPS.
 
-## Superficie
+Il numero WhatsApp sarà leggibile nell'HTML: deve essere quello del negozio.
 
-- Sfondo carta calda `#f4efe6`. Testo inchiostro `#1c1915`. Testo secondario `#5c564c`.
-- Un solo accento, rosso ossido `#8f3d2c`, per link, stato e focus. Niente gradienti, niente viola, niente vetro smerigliato.
-- Bordi sottili `1px` colore `#ddd6c8`. Angoli quasi retti, al massimo 2px. Ombre assenti.
-- Titoli in serif (Fonte: "Newsreader"). Dati, etichette e interfaccia in sans (Fonte: "Schibsted Grotesk"). Entrambe da una sola famiglia variabile, caricate in modo esplicito, non tramite un plugin.
-- Etichette in maiuscoletto, tracking largo, corpo piccolo. I prezzi in cifre tabellari.
-- Griglia di schede su desktop, lista leggibile su mobile. Nessuna hero a tutto schermo.
-- Foto assenti finché non ci sono file reali. Al loro posto, il codice SKU e la marca. Non inventare immagini.
+Gli screenshot in `reference /` mostrano dati privati dell'account Instagram (visualizzazioni, insights): restano fuori da git.
+
+## Marchio
+
+- Logo del negozio, estratto dal PNG originale (`reference /logo Boudoir.png`) in versioni trasparenti in `src/assets/brand/`:
+  - `logo-completo.png`: marchio con la tagline, nei due colori originali;
+  - `logo-completo-carta.png`: lo stesso in colore carta, per le foto scure;
+  - `logo-marchio.png`: solo "ARCHIVE boudoir" in vermiglio, per l'header.
+- Quando arriva l'SVG del grafico, sostituisce questi file.
+- Il linguaggio di riferimento sono i post Instagram del negozio:
+  - polaroid con didascalia mono;
+  - cartellino in kraft con la tabella dei campi;
+  - copertine con serif condensato e etichette mono.
+
+## Superficie — proposta del 17/12/2026, da confermare
+
+I colori vengono dal logo, campionati sui pixel. Il marchio ha due colori, rosso e blu, quindi la regola "un solo accento" decade. Al suo posto vale una divisione dei ruoli, decisa dal contrasto misurato sulla carta:
+
+| Ruolo | Colore | Contrasto su carta | Uso |
+|---|---|---|---|
+| Carta | `#f5f4ef` | — | Sfondo (lo stesso del logo) |
+| Inchiostro | `#1c1915` | 15,9:1 | Tutto il testo corrente |
+| Grafite | `#5c564c` | 6,6:1 | Testo secondario |
+| Vermiglio | `#e44c2a` | 3,55:1 | Logo, titoli grandi (almeno 24px), focus, stato attivo. **Mai per testo piccolo** |
+| Blu | `#2e5bff` | 4,70:1 | Etichette mono piccole e link, come la tagline del logo |
+| Filo | `#dcd9d0` | — | Bordi da 1px |
+
+- Niente gradienti, niente viola, niente vetro smerigliato. Angoli quasi retti, al massimo 2px. Ombre assenti.
+- Caratteri, provvisori finché il grafico non dà i nomi:
+  - **Newsreader** (serif) per titoli e testi lunghi;
+  - **Roboto Mono** per etichette, dati, prezzi e interfaccia. È con buona probabilità il carattere della tagline del logo.
+  - Entrambi variabili, ospitati in `public/fonts/` e caricati con `@font-face` in `global.css`. Nessun CDN di terzi.
+- Etichette mono maiuscole, tracking largo, corpo piccolo. Prezzi in cifre tabellari.
+
+## Foto
+
+- Solo foto vere, fornite dal negozio. Finché un file manca, al suo posto marca e codice del capo con la dicitura `SEGNAPOSTO`.
+- Mai immagini generate o di repertorio per i capi. Mai ritagli dagli screenshot di Instagram: sono foto di sfilata e d'archivio di terzi, e la repository è pubblica.
+- Ogni foto entra in `src/assets/foto/` ridotta a 3000px, convertita in sRGB e senza EXIF, XMP o GPS (gli originali sono in Adobe RGB).
 
 ## Movimento
 
+- Breve e leggibile. Niente loop, niente parallasse, niente testo che si scrive da solo.
+- Tenda: alla prima visita della sessione, al massimo circa 1 s. Non deve mai nascondere la pagina se il JavaScript fallisce.
+- Sezioni: un ingresso breve con GSAP, una volta sola.
+- Menu a tendina: transizione CSS.
 - Lenis sullo scroll della pagina, durata corta.
-- GSAP solo per l'ingresso delle schede e per l'apertura di una scheda. Niente loop, niente parallasse, niente testo che si scrive da solo.
-- Se il sistema chiede meno animazione (`prefers-reduced-motion: reduce`), scroll nativo e nessun tween.
+- Con `prefers-reduced-motion: reduce`: niente tenda, Lenis non si crea, nessun tween. Scroll nativo.
 
 ## Componenti Magic UI
 
-Si usano solo se un pezzo preciso serve e non si riscrive in dieci righe. Prima scelta: markup Astro e utility Tailwind. Un componente Magic UI entra in `src/components/magicui/`, si adatta a questa palette e non porta una seconda estetica.
+Si usano solo se un pezzo preciso serve e non si riscrive in dieci righe. La prima scelta resta markup Astro e utility Tailwind. Un componente Magic UI entra in `src/components/magicui/`, si adatta a questa palette e non porta una seconda estetica.

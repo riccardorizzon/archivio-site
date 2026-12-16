@@ -1,0 +1,45 @@
+---
+import { Image } from 'astro:assets';
+import marchio from '../assets/brand/logo-marchio.png';
+const home = Astro.url.pathname === '/';
+const link = 'inline-flex size-11 items-center justify-center transition-colors duration-150 hover:text-vermiglio focus-visible:text-vermiglio';
+---
+
+<!-- Icone: Lucide (ISC; alcune da Feather, MIT). Testo delle licenze in docs/licenze.md -->
+<header class="sticky top-0 z-40 border-b border-filo bg-carta">
+	<div class="mx-auto grid h-16 max-w-[90rem] grid-cols-[1fr_auto_1fr] items-center px-5 md:px-10">
+		<!-- Su mobile la lente sta a sinistra: due icone per lato tengono il logo centrato e su una riga. -->
+		<div class="flex gap-1">
+			<button
+				type="button"
+				data-menu-open
+				aria-haspopup="dialog"
+				aria-controls="menu"
+				aria-expanded="false"
+				class="-ml-3 inline-flex size-11 items-center justify-center transition-colors duration-150 hover:text-vermiglio focus-visible:text-vermiglio"
+			>
+				<span class="sr-only">Apri il menu</span>
+				<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3 9h18M3 15h18"></path></svg>
+			</button>
+			<a href="/cerca" aria-label="Cerca" class={`${link} md:hidden`}>
+				<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+			</a>
+		</div>
+
+		<a href="/" aria-current={home ? 'page' : undefined} class="inline-flex items-center transition-opacity duration-150 hover:opacity-80">
+			<Image src={marchio} alt="Boudoir Archive" width={128} densities={[1, 2]} loading="eager" class="block h-auto w-[112px] md:w-[128px]" />
+		</a>
+
+		<div class="flex justify-self-end gap-1 -mr-3">
+			<a href="/cerca" aria-label="Cerca" class={`${link} max-md:hidden`}>
+				<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+			</a>
+			<a href="/area-personale" aria-label="Area personale" class={link}>
+				<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+			</a>
+			<a href="/carrello" aria-label="Carrello" class={link}>
+				<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10a4 4 0 0 1-8 0"></path><path d="M3.103 6.034h17.794"></path><path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z"></path></svg>
+			</a>
+		</div>
+	</div>
+</header>
