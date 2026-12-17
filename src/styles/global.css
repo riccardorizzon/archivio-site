@@ -1,11 +1,44 @@
 @import "tailwindcss";
 @import "lenis/dist/lenis.css";
 
-/* Linee guida tipografiche del 17/12 (docs/design.md): Syne per tutto il testo, IBM Plex Mono solo per la catalogazione sulle polaroid. Il logo (TAN Nightline) è un'immagine. */
+/*
+	Fonte tipografica: Tavola Boudoir / Commercial Type Schnyder.
+	TAN Nightline = solo logo (immagine).
+
+	Prova locale senza WOFF2 Schnyder: i @font-face sotto registrano i nomi
+	ufficiali della tavola e caricano stand-in OFL (Bodoni Moda didone +
+	Instrument Serif per la Condensed). Sostituisci gli URL con i file
+	Commercial Type quando li hai — i nomi famiglia restano uguali.
+*/
+
+/* Condensed Large Light → titoli hero / Nuovi arrivi / L'archivio */
 @font-face {
-	font-family: "Syne";
-	src: url("/fonts/syne-latin-wght-normal.woff2") format("woff2");
-	font-weight: 400 800;
+	font-family: "Schnyder Condensed Large";
+	src: url("/fonts/instrument-serif-latin-400-normal.woff2") format("woff2");
+	font-weight: 300;
+	font-style: normal;
+	font-display: swap;
+}
+
+/* Large / Medium / Small (Light + Demi) → Bodoni Moda variabile */
+@font-face {
+	font-family: "Schnyder Large";
+	src: url("/fonts/bodoni-moda-latin-wght-normal.woff2") format("woff2-variations");
+	font-weight: 400 900;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Schnyder Medium";
+	src: url("/fonts/bodoni-moda-latin-wght-normal.woff2") format("woff2-variations");
+	font-weight: 400 900;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Schnyder Small";
+	src: url("/fonts/bodoni-moda-latin-wght-normal.woff2") format("woff2-variations");
+	font-weight: 400 900;
 	font-style: normal;
 	font-display: swap;
 }
@@ -19,7 +52,12 @@
 }
 
 @theme {
-	--font-sans: "Syne", ui-sans-serif, system-ui, sans-serif;
+	--font-display-condensed: "Schnyder Condensed Large", ui-serif, Georgia, serif;
+	--font-display: "Schnyder Large", ui-serif, Georgia, serif;
+	--font-subtitle: "Schnyder Medium", ui-serif, Georgia, serif;
+	--font-ui: "Schnyder Small", ui-serif, Georgia, serif;
+	--font-sans: "Schnyder Small", ui-serif, Georgia, serif;
+	--font-serif: "Schnyder Large", ui-serif, Georgia, serif;
 	--font-mono: "IBM Plex Mono", ui-monospace, monospace;
 	--color-carta: #f5f4ef;
 	--color-inchiostro: #1c1915;
@@ -34,8 +72,11 @@
 	html {
 		background-color: var(--color-carta);
 		color: var(--color-inchiostro);
-		font-family: var(--font-sans);
-		line-height: 1.65;
+		font-family: var(--font-ui);
+		font-weight: 400;
+		font-size: clamp(1.125rem, 1.15vw, 1.25rem);
+		line-height: 1.55;
+		font-optical-sizing: auto;
 		-webkit-font-smoothing: antialiased;
 		text-rendering: optimizeLegibility;
 	}
@@ -43,9 +84,10 @@
 	h2,
 	h3 {
 		color: var(--color-blu);
-		font-weight: 500;
-		letter-spacing: -0.02em;
-		line-height: 1.15;
+		font-family: var(--font-display);
+		font-weight: 400;
+		letter-spacing: 0.03em;
+		line-height: 1.1;
 		text-wrap: balance;
 	}
 	:focus-visible {
@@ -61,13 +103,56 @@
 	}
 }
 
-@utility etichetta {
-	font-size: 0.9375rem;
-	letter-spacing: 0.01em;
-	font-weight: 500;
+/* Hero — Schnyder Condensed Large Light */
+@utility titolo-hero {
+	font-family: var(--font-display-condensed);
+	font-weight: 300;
+	font-size: clamp(3.5rem, 9vw, 7.5rem);
+	line-height: 1.08;
+	letter-spacing: 0.03em;
 }
 
-/* Pulsante delle reference del 17/12: pillola arancio, scritta inchiostro (6,5:1; quella bianca darebbe 2,7:1). */
+/* Nuovi arrivi, sezioni di impatto — Condensed Large Light */
+@utility titolo-sezione {
+	font-family: var(--font-display-condensed);
+	font-weight: 300;
+	font-size: clamp(2.5rem, 5.5vw, 5rem);
+	line-height: 1.1;
+	letter-spacing: 0.03em;
+}
+
+/* About Boudoir, titoli editoriali — Large Light */
+@utility titolo-editoriale {
+	font-family: var(--font-display);
+	font-weight: 400;
+	font-size: clamp(2.25rem, 4.5vw, 4.25rem);
+	line-height: 1.1;
+	letter-spacing: 0.03em;
+}
+
+/* Sottotitoli — Medium Light */
+@utility sottotitolo {
+	font-family: var(--font-subtitle);
+	font-weight: 400;
+	font-size: clamp(1.625rem, 2.5vw, 2.25rem);
+	line-height: 1.2;
+	letter-spacing: 0.02em;
+}
+
+/* Menu, designer, prezzi, pulsanti — Small Demi */
+@utility tipo-ui {
+	font-family: var(--font-ui);
+	font-weight: 600;
+	letter-spacing: 0.07em;
+}
+
+@utility etichetta {
+	font-family: var(--font-ui);
+	font-size: clamp(1.125rem, 1.2vw, 1.25rem);
+	letter-spacing: 0.07em;
+	font-weight: 600;
+}
+
 @utility pulsante {
 	display: inline-flex;
 	min-height: 3.5rem;
@@ -76,10 +161,10 @@
 	border-radius: 9999px;
 	background-color: var(--color-arancio);
 	padding-inline: 2rem;
-	font-family: var(--font-sans);
-	font-size: 1.0625rem;
-	font-weight: 500;
-	letter-spacing: 0.01em;
+	font-family: var(--font-ui);
+	font-size: clamp(1.125rem, 1.2vw, 1.25rem);
+	font-weight: 600;
+	letter-spacing: 0.07em;
 	color: var(--color-inchiostro);
 	transition: background-color 150ms;
 	&:is(a[href], button:enabled):hover {
@@ -102,7 +187,6 @@
 	border-radius: 2px;
 }
 
-/* Marca un elemento che sostituisce un asset mancante (es. il wordmark al posto del logo). */
 [data-segnaposto] {
 	outline: 1px dashed var(--color-vermiglio);
 	outline-offset: 6px;

@@ -57,31 +57,17 @@ I colori vengono dal logo, campionati sui pixel. Il marchio ha due colori, rosso
 | Filo | `#dcd9d0` | — | Bordi da 1px |
 
 - Niente gradienti, niente viola, niente vetro smerigliato. Unica eccezione, confermata il 17/12: le macchie della cornice polaroid. Angoli quasi retti, al massimo 2px, tranne i pulsanti a pillola delle reference del 17/12 (utility `pulsante` in `global.css`). Ombre assenti.
-- Caratteri: linee guida tipografiche del 17/12.
-  - **Syne** per titoli, sottotitoli, descrizioni, menu, pulsanti, etichette, prezzi e footer.
-  - **IBM Plex Mono** solo per la catalogazione dei capi sulle polaroid.
-  - **TAN Nightline** solo nel logo, che è un'immagine e resta invariato.
-  - Ospitati in `public/fonts/` (licenza OFL) e caricati con `@font-face` in `global.css`. Nessun CDN di terzi.
+- Caratteri: **Tavola tipografica Boudoir** (Schnyder / Commercial Type) come fonte per tutta la pagina.
+  - **TAN Nightline** — solo logo (immagine).
+  - **Schnyder Condensed Large Light** — hero, Nuovi arrivi, L’archivio (`titolo-hero`, `titolo-sezione`).
+  - **Schnyder Large Light** — titoli editoriali, About Boudoir (`titolo-editoriale`).
+  - **Schnyder Medium Light** — sottotitoli (`sottotitolo`).
+  - **Schnyder Small Demi** — menu, designer, prezzi, pulsanti (`tipo-ui`, `etichetta`, `pulsante`).
+  - **Schnyder Small Light** — descrizioni e testi brevi (corpo pagina).
+  - **IBM Plex Mono** — solo didascalie polaroid / `Segnaposto`.
+  - **Prova locale (17/12):** senza WOFF2 Schnyder i nomi famiglia della tavola puntano a stand-in OFL (Instrument Serif = Condensed; Bodoni Moda = Large/Medium/Small). Fonte ufficiale: commercialtype.com/catalog/schnyder.
 
-  | Elemento | Desktop | Mobile | Peso |
-  |---|---|---|---|
-  | Titolo hero | 76 px | 44 px | Medium 500 |
-  | Titoli principali (h1) | 64 px | 40 px | Medium 500 |
-  | Titoli secondari (h2, titoli di sezione) | 48 px | 32 px | Medium 500 |
-  | Nome prodotto | 44 px | 30 px | Medium 500 |
-  | About Boudoir | 21 px | 18 px | Regular 400 |
-  | Descrizioni | 18 px | 17 px | Regular 400 |
-  | Newsletter | 19 px | 18 px | Regular 400 |
-  | Menu e pulsanti | 17 px | 17 px | Medium 500 |
-  | Campi di compilazione | 18 px | 18 px | Regular 400 |
-  | Prezzi | 20 px | 18 px | Semibold 600 |
-  | Polaroid | 14 px | 13 px | Regular 400 |
-  | Footer | 16 px | 16 px | Regular 400 |
 
-  - Titoli: interlinea 1,15, spaziatura −0,02em, in minuscolo con iniziale maiuscola. Paragrafi: interlinea 1,65, spaziatura 0, al massimo circa 720 px di larghezza. Menu e pulsanti: +0,01em. Catalogazione: +0,04em.
-  - Etichette (utility `etichetta`): Syne Medium 15 px, non più mono maiuscolo.
-  - Il titolo hero oggi non c'è: l'apertura mostra il logo. La misura vale se arriverà un titolo di testo.
-  - Niente pesi troppo sottili né grassetti eccessivi. Contrasto e leggibilità da verificare anche con zoom al 200%.
 - Ritmo verticale (revisione di P6, 17/12): ogni sezione ha 128 px sopra e sotto su desktop e 80 su telefono (`py-20 md:py-32`); titolo→testo 24 px, testo→pulsanti 40 px, titolo→riga dei capi 40 px. Fa eccezione Vendi a noi da 1280 px, dove gli spazi seguono la foto. Il footer resta compatto.
 - Prezzi in cifre tabellari.
 

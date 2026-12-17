@@ -3,11 +3,11 @@ import { capi } from '../data/capi';
 import Polaroid from './Polaroid.astro';
 ---
 
-<section id="nuovi-arrivi" class="mx-auto max-w-[90rem] border-b border-filo px-5 py-20 md:px-10 md:py-32" aria-labelledby="titolo-nuovi-arrivi">
+<section id="nuovi-arrivi" class="mx-auto max-w-[90rem] border-b border-filo px-5 py-10 md:px-10 md:py-12" aria-labelledby="titolo-nuovi-arrivi">
 	<div class="flex items-end justify-between gap-6">
 		<div>
-			<p class="etichetta mb-4 text-grafite">01</p>
-			<h2 id="titolo-nuovi-arrivi" class="text-[2rem] md:text-[3rem]">Nuovi arrivi</h2>
+			<p class="etichetta mb-2 text-grafite">01</p>
+			<h2 id="titolo-nuovi-arrivi" class="titolo-sezione">Nuovi arrivi</h2>
 		</div>
 		<!-- Icone: Lucide (ISC; alcune da Feather, MIT). Testo delle licenze in docs/licenze.md -->
 		<div data-arrivi-nav class="[&[hidden]]:hidden">
@@ -27,7 +27,7 @@ import Polaroid from './Polaroid.astro';
 		data-arrivi
 		data-lenis-prevent-horizontal
 		aria-label="Nuovi arrivi"
-		class="mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden -mx-5 px-5 scroll-px-5 md:-mx-10 md:px-10 md:scroll-px-10 lg:mx-0 lg:px-0 lg:scroll-px-0"
+		class="mt-6 flex snap-x snap-mandatory gap-5 overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden -mx-5 px-5 scroll-px-5 md:-mx-10 md:px-10 md:scroll-px-10 lg:mx-0 lg:px-0 lg:scroll-px-0"
 	>
 		{
 			capi.map((capo) => (

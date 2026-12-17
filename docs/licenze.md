@@ -2,7 +2,8 @@
 
 ## Caratteri
 
-Syne e IBM Plex Mono, in `public/fonts/`, sono distribuiti con licenza SIL Open Font License 1.1. Il testo completo sta accanto ai file: `public/fonts/OFL-syne.txt` e `public/fonts/OFL-ibm-plex-mono.txt`.
+Prova tipografica sulla Tavola Schnyder: Bodoni Moda e Instrument Serif (SIL OFL 1.1 in `public/fonts/OFL-*.txt`) fungono da stand-in dei WOFF2 Commercial Type. IBM Plex Mono resta per le polaroid. Syne non è caricata.
+
 
 ## Icone
 
