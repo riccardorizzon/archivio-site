@@ -1,25 +1,26 @@
 @import "tailwindcss";
 @import "lenis/dist/lenis.css";
 
+/* Caratteri della reference del 17/12 (tabella in docs/design.md): Manrope per tutto il testo, IBM Plex Mono per polaroid, catalogazione e prezzi. */
 @font-face {
-	font-family: "Newsreader";
-	src: url("/fonts/newsreader-latin-opsz-normal.woff2") format("woff2");
+	font-family: "Manrope";
+	src: url("/fonts/manrope-latin-wght-normal.woff2") format("woff2");
 	font-weight: 200 800;
 	font-style: normal;
 	font-display: swap;
 }
 
 @font-face {
-	font-family: "Roboto Mono";
-	src: url("/fonts/roboto-mono-latin-wght-normal.woff2") format("woff2");
-	font-weight: 100 700;
+	font-family: "IBM Plex Mono";
+	src: url("/fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");
+	font-weight: 400;
 	font-style: normal;
 	font-display: swap;
 }
 
 @theme {
-	--font-serif: "Newsreader", Georgia, serif;
-	--font-mono: "Roboto Mono", ui-monospace, monospace;
+	--font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+	--font-mono: "IBM Plex Mono", ui-monospace, monospace;
 	--color-carta: #f5f4ef;
 	--color-inchiostro: #1c1915;
 	--color-grafite: #5c564c;
@@ -33,7 +34,7 @@
 	html {
 		background-color: var(--color-carta);
 		color: var(--color-inchiostro);
-		font-family: var(--font-serif);
+		font-family: var(--font-sans);
 		-webkit-font-smoothing: antialiased;
 		text-rendering: optimizeLegibility;
 	}
@@ -41,8 +42,9 @@
 	h2,
 	h3 {
 		color: var(--color-blu);
-		font-family: var(--font-serif);
-		font-weight: 400;
+		font-weight: 300;
+		letter-spacing: -0.02em;
+		line-height: 1.1;
 		text-wrap: balance;
 	}
 	:focus-visible {
@@ -60,10 +62,10 @@
 
 @utility etichetta {
 	font-family: var(--font-mono);
-	font-size: 0.6875rem;
+	font-size: 0.75rem;
 	text-transform: uppercase;
-	letter-spacing: 0.2em;
-	font-weight: 500;
+	letter-spacing: 0.16em;
+	font-weight: 400;
 }
 
 /* Pulsante delle reference del 17/12: pillola arancio, scritta inchiostro (6,5:1; quella bianca darebbe 2,7:1). */
@@ -75,8 +77,9 @@
 	border-radius: 9999px;
 	background-color: var(--color-arancio);
 	padding-inline: 2rem;
-	font-family: var(--font-mono);
-	font-size: 1.125rem;
+	font-family: var(--font-sans);
+	font-size: 0.8125rem;
+	font-weight: 500;
 	color: var(--color-inchiostro);
 	transition: background-color 150ms;
 	&:is(a[href], button:enabled):hover {

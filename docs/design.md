@@ -9,7 +9,7 @@ La struttura della pagina viene dagli schizzi del 16/12/2026 (vedi `docs/piano.m
 - Tenda di caricamento, poi apertura a tutto schermo con foto e logo centrale. Solo in home.
 - Header: menu a sinistra, logo al centro, a destra cerca, area personale e carrello.
 - Nuovi arrivi, Vendi a noi, Chi siamo, The Boudoir Circle (newsletter a due colonne: foto a sinistra, form a destra), footer.
-- Vendi a noi e Chi siamo seguono le reference del 17/12 (`reference /Boudoir Archive è alla continua ricerca…png` e `reference /reference about us.png`): tutto in Roboto Mono, titoli compresi. Chi siamo è su fondo carta, centrato: titolo arancio, corpo in blu.
+- Vendi a noi e Chi siamo seguono le reference del 17/12 (`reference /Boudoir Archive è alla continua ricerca…png` e `reference /reference about us.png`): con i caratteri della tabella qui sotto. Chi siamo è su fondo carta, centrato: titolo arancio, corpo in blu.
 - Footer: fondo blu con testo carta, logotipo in lettere spaziate, quattro colonne (Boudoir, Servizi, Assistenza, Seguici), poi note legali e «Italia · EUR € · Italiano». Una voce senza pagina resta testo, non link. Si mostrano solo i servizi disponibili al lancio. La newsletter resta sulla carta, sopra.
 - Scheda del capo: gli stessi campi del cartellino del negozio, nell'ordine del cartellino: marca, anno, collezione, descrizione, taglia, composizione, condizioni, nota, prezzo. In più foto e stato (disponibile, venduto). Nient'altro.
 - Card del capo nelle liste: una polaroid invecchiata, sul modello di `reference /reference cornice polaroid.JPG` (confermata il 17/12, anche su Safari). Il riferimento è un'anteprima Adobe Stock con filigrana: serve solo per le misure, non entra nel sito. Proporzioni: lati 5,6% della larghezza, alto 6%, fascia in basso intorno al 22%, alta quanto la didascalia. Cartoncino color filo con grana e angoli ingialliti, ricostruiti in CSS in `Polaroid.astro`. Finestra della foto bianca. Nella fascia, la didascalia mono maiuscola: marca in grassetto, poi stagione e anno, poi il nome del capo.
@@ -57,10 +57,23 @@ I colori vengono dal logo, campionati sui pixel. Il marchio ha due colori, rosso
 | Filo | `#dcd9d0` | — | Bordi da 1px |
 
 - Niente gradienti, niente viola, niente vetro smerigliato. Unica eccezione, confermata il 17/12: le macchie della cornice polaroid. Angoli quasi retti, al massimo 2px, tranne i pulsanti a pillola delle reference del 17/12 (utility `pulsante` in `global.css`). Ombre assenti.
-- Caratteri, provvisori finché il grafico non dà i nomi:
-  - **Newsreader** (serif) per titoli e testi lunghi;
-  - **Roboto Mono** per etichette, dati, prezzi e interfaccia. È con buona probabilità il carattere della tagline del logo.
-  - Entrambi variabili, ospitati in `public/fonts/` e caricati con `@font-face` in `global.css`. Nessun CDN di terzi.
+- Caratteri dalla seconda reference del 17/12 (dimensioni su desktop; sui telefoni i titoli scendono a 40 e 32 px):
+
+  | Elemento | Carattere | Dimensione | Peso |
+  |---|---|---|---|
+  | Titolo principale (h1 di pagina) | Manrope | 56 px | Light 300 |
+  | Titoli di sezione | Manrope | 42 px | Light 300 |
+  | Titoli prodotto | Manrope | 28 px | Regular 400 |
+  | About Boudoir | Manrope | 17 px | Regular 400 |
+  | Descrizioni prodotto e testi | Manrope | 15 px | Regular 400 |
+  | Menu | Manrope | 13 px | Medium 500 |
+  | Pulsanti | Manrope | 13 px | Medium 500 |
+  | Polaroid e catalogazione (etichette, campi del cartellino) | IBM Plex Mono | 12 px | Regular 400 |
+  | Prezzi | IBM Plex Mono | 14 px | Regular 400 |
+  | Footer | Manrope | 13 px | Regular 400 |
+
+  - Titoli con tracking −0,02em e interlinea 1,1. Niente grassetti: il mono ha solo il peso 400.
+  - Ospitati in `public/fonts/` (licenza OFL) e caricati con `@font-face` in `global.css`. Nessun CDN di terzi.
 - Etichette mono maiuscole, tracking largo, corpo piccolo. Prezzi in cifre tabellari.
 
 ## Foto
