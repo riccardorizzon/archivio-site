@@ -38,10 +38,14 @@ Attraverso un servizio sartoriale dedicato offriamo la possibilità di adattare 
 
 Proposta del negozio, riportata parola per parola.
 
-**Newsletter**, sopra il footer e separata dalle colonne:
-- Titolo: Between Us.
-- Testo: Nuove acquisizioni, anteprime e inviti privati.
-- Campo: Indirizzo e-mail
+**Newsletter**, sopra il footer e separata dalle colonne (layout: `reference /reference posizioni between us.png`; foto: `reference /reference between us.JPG`; testi: `reference /reference SOLO TESTO newsletter.png`):
+- Titolo: The Boudoir Circle
+- Testo: Scopri in anteprima le nuove acquisizioni di Boudoir, accedi a offerte riservate e ricevi inviti esclusivi ai nostri eventi.
+- Campi: Indirizzo e-mail; +39 Numero di telefono
+- Aiuto: Lascia uno o entrambi i tuoi recapiti.
+- Consenso: Acconsento a ricevere comunicazioni promozionali secondo quanto previsto dalla Privacy Policy.
+- Pulsante: Join the Circle
+- Impaginazione: foto a sinistra, titolo / testo / form a destra sulla carta; sotto i 768 px foto sopra
 
 **Logotipo:** B O U D O I R, sotto A R C H I V E.
 

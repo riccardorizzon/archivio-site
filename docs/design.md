@@ -8,9 +8,9 @@ La struttura della pagina viene dagli schizzi del 16/12/2026 (vedi `docs/piano.m
 
 - Tenda di caricamento, poi apertura a tutto schermo con foto e logo centrale. Solo in home.
 - Header: menu a sinistra, logo al centro, a destra cerca, area personale e carrello.
-- Nuovi arrivi, Vendi a noi, Chi siamo, Between Us (la newsletter), footer.
+- Nuovi arrivi, Vendi a noi, Chi siamo, The Boudoir Circle (newsletter a due colonne: foto a sinistra, form a destra), footer.
 - Vendi a noi e Chi siamo seguono le reference del 17/12 (`reference /Boudoir Archive è alla continua ricerca…png` e `reference /reference about us.png`): tutto in Roboto Mono, titoli compresi. Chi siamo è su fondo carta, centrato: titolo arancio, corpo in blu.
-- Footer: logotipo in lettere spaziate, quattro colonne (Boudoir, Servizi, Assistenza, Seguici), poi note legali e «Italia · EUR € · Italiano». Una voce senza pagina resta testo, non link. Si mostrano solo i servizi disponibili al lancio.
+- Footer: fondo blu con testo carta, logotipo in lettere spaziate, quattro colonne (Boudoir, Servizi, Assistenza, Seguici), poi note legali e «Italia · EUR € · Italiano». Una voce senza pagina resta testo, non link. Si mostrano solo i servizi disponibili al lancio. La newsletter resta sulla carta, sopra.
 - Scheda del capo: gli stessi campi del cartellino del negozio, nell'ordine del cartellino: marca, anno, collezione, descrizione, taglia, composizione, condizioni, nota, prezzo. In più foto e stato (disponibile, venduto). Nient'altro.
 - Card del capo nelle liste: una polaroid invecchiata, sul modello di `reference /reference cornice polaroid.JPG` (confermata il 17/12, anche su Safari). Il riferimento è un'anteprima Adobe Stock con filigrana: serve solo per le misure, non entra nel sito. Proporzioni: lati 5,6% della larghezza, alto 6%, fascia in basso intorno al 22%, alta quanto la didascalia. Cartoncino color filo con grana e angoli ingialliti, ricostruiti in CSS in `Polaroid.astro`. Finestra della foto bianca. Nella fascia, la didascalia mono maiuscola: marca in grassetto, poi stagione e anno, poi il nome del capo.
 - Lingua italiana, `lang="it"`. Voci del menu: Home, Abbigliamento, Designer, Vendi a noi, Chi siamo.

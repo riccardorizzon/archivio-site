@@ -31,7 +31,7 @@ import Polaroid from './Polaroid.astro';
 	>
 		{
 			capi.map((capo) => (
-				<li class="w-[72vw] flex-none snap-start sm:w-[42vw] lg:w-[calc((100%-3*1.25rem)/4)]">
+				<li class="w-[72vw] flex-none snap-start sm:w-[42vw] lg:w-[calc((100%-3*1.25rem)/4)]" data-arrivi-card>
 					<Polaroid capo={capo} />
 				</li>
 			))
@@ -40,7 +40,11 @@ import Polaroid from './Polaroid.astro';
 </section>
 
 <script>
+	import { gsap } from 'gsap';
+
+	const sezione = document.querySelector<HTMLElement>('#nuovi-arrivi')!;
 	const lista = document.querySelector<HTMLElement>('[data-arrivi]')!;
+	const cards = lista.querySelectorAll<HTMLElement>('[data-arrivi-card]');
 	const nav = document.querySelector<HTMLElement>('[data-arrivi-nav]')!;
 	const [indietro, avanti] = nav.querySelectorAll<HTMLButtonElement>('button');
 	const ridotto = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -58,4 +62,36 @@ import Polaroid from './Polaroid.astro';
 	lista.addEventListener('scroll', aggiorna, { passive: true });
 	new ResizeObserver(aggiorna).observe(lista);
 	aggiorna();
+
+	/* Prova A: nastro da sinistra (scelta companion). Usato da index via NuoviArrivi.astro. «proviamo a e mostramelo sul sito» */
+	if (!ridotto && cards.length) {
+		const daSinistra = () => Math.min(window.innerWidth * 0.55, 420);
+		gsap.set(cards, { x: (i) => -daSinistra() - i * 48, opacity: 0.35 });
+		lista.style.overflowX = 'hidden';
+
+		const avvia = () => {
+			gsap.to(cards, {
+				x: 0,
+				opacity: 1,
+				duration: 0.95,
+				stagger: 0.1,
+				ease: 'power3.out',
+				onComplete() {
+					lista.style.overflowX = '';
+					gsap.set(cards, { clearProps: 'transform,opacity' });
+					aggiorna();
+				},
+			});
+		};
+
+		const vista = new IntersectionObserver(
+			(entries) => {
+				if (!entries.some((e) => e.isIntersecting)) return;
+				vista.disconnect();
+				avvia();
+			},
+			{ threshold: 0.25, rootMargin: '0px 0px -8% 0px' },
+		);
+		vista.observe(sezione);
+	}
 </script>

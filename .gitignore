@@ -27,3 +27,5 @@ pnpm-debug.log*
 /reference\ /
 # snapshot e screenshot dei controlli nel browser
 /.playwright-mcp/
+# mockup del brainstorming (Visual Companion)
+.superpowers/
