@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import fotoBetween from '../assets/foto/between-us.jpg';
 
-// Contenuti del 17/12, scritti dal negozio. Una voce senza href non ha ancora la sua pagina: resta testo, non link, ed è elencata nel segnaposto in fondo.
+// Contenuti del 17/12, scritti dal negozio. Una voce senza href non ha ancora la sua pagina: resta testo, non link.
 // Gift Card e Private appointment sono possibili estensioni, non servizi confermati: si aggiungono quando sono disponibili.
 const colonne: { titolo: string; voci: { testo: string; href?: string }[] }[] = [
 	{ titolo: 'Boudoir', voci: [{ testo: 'Chi siamo', href: '/chi-siamo' }, { testo: 'L’archivio', href: '/abbigliamento' }, { testo: 'Vendi con noi', href: '/vendi-a-noi' }, { testo: 'Contatti' }] },
@@ -11,7 +11,6 @@ const colonne: { titolo: string; voci: { testo: string; href?: string }[] }[] = 
 	{ titolo: 'Seguici', voci: [{ testo: 'Instagram', href: 'https://www.instagram.com/boudoir_archive/' } /* profilo visto negli screenshot del negozio */, { testo: 'TikTok' }, { testo: 'Newsletter', href: '#newsletter' }] },
 ];
 const legali = ['Termini e condizioni', 'Privacy Policy', 'Cookie Policy', 'Preferenze cookie', 'Note legali'];
-const mancanti = [...colonne.flatMap((c) => c.voci.filter((v) => !v.href).map((v) => v.testo)), ...legali];
 ---
 
 {/*
@@ -75,19 +74,20 @@ const mancanti = [...colonne.flatMap((c) => c.voci.filter((v) => !v.href).map((v
 {/* Fondo blu come aveva Chi siamo: testo carta (5,2:1). Between Us resta sopra, sulla carta.
 	Usato da Base.astro su tutte le pagine. Istruzione: «ora voglio il fottor con sfondo blu come prima». */}
 <footer class="bg-blu text-carta">
-	<div class="mx-auto max-w-[90rem] px-5 py-16 md:px-10 md:py-20">
+	{/* Padding e margini ridotti il 17/12: il blocco blu era troppo alto rispetto alle colonne. */}
+	<div class="mx-auto max-w-[90rem] px-5 py-10 md:px-10 md:py-12">
 		{/* Lettere spaziate con il CSS: il lettore di schermo legge «Boudoir Archive» normalmente. */}
 		<p class="leading-none">
-			<span class="block text-3xl tracking-[0.5em] uppercase md:text-4xl">Boudoir</span>
-			<span class="etichetta mt-3 block tracking-[0.6em]">Archive</span>
+			<span class="block text-2xl tracking-[0.5em] uppercase md:text-3xl">Boudoir</span>
+			<span class="etichetta mt-2 block tracking-[0.6em]">Archive</span>
 		</p>
 
-		<div class="mt-14 grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-4">
+		<div class="mt-8 grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-4">
 			{
 				colonne.map((colonna) => (
 					<nav aria-labelledby={`footer-${colonna.titolo}`}>
 						<p id={`footer-${colonna.titolo}`} class="etichetta font-bold">{colonna.titolo}</p>
-						<ul class="mt-5 space-y-3 text-[0.9375rem]">
+						<ul class="mt-3 space-y-2 text-[0.9375rem]">
 							{colonna.voci.map((voce) => (
 								<li>{voce.href ? <a href={voce.href} class="hover:underline hover:underline-offset-4">{voce.testo}</a> : <span class="text-carta/70">{voce.testo}</span>}</li>
 							))}
@@ -97,12 +97,10 @@ const mancanti = [...colonne.flatMap((c) => c.voci.filter((v) => !v.href).map((v
 			}
 		</div>
 
-		<div class="mt-16 space-y-3 border-t border-carta/25 pt-8 font-mono text-[0.75rem] leading-relaxed text-carta/70">
+		<div class="mt-8 space-y-1.5 border-t border-carta/25 pt-5 font-mono text-[0.75rem] leading-relaxed text-carta/70">
 			<p>© {new Date().getFullYear()} Boudoir Archive</p>
 			<p>{legali.join(' · ')}</p>
 			<p>Italia · EUR € · Italiano</p>
-			<p class="segnaposto text-carta!">Segnaposto · dati societari e partita IVA</p>
-			<p class="segnaposto text-carta!">Segnaposto · voci ancora senza pagina o indirizzo: {mancanti.join(', ')}</p>
 		</div>
 	</div>
 </footer>

@@ -63,22 +63,20 @@ import Polaroid from './Polaroid.astro';
 	new ResizeObserver(aggiorna).observe(lista);
 	aggiorna();
 
-	/* Prova A: nastro da sinistra (scelta companion). Usato da index via NuoviArrivi.astro. «proviamo a e mostramelo sul sito» */
+	// Rullo: tutti i capi partono dalla stessa distanza e si muovono insieme, come un nastro rigido che entra da sinistra.
 	if (!ridotto && cards.length) {
-		const daSinistra = () => Math.min(window.innerWidth * 0.55, 420);
-		gsap.set(cards, { x: (i) => -daSinistra() - i * 48, opacity: 0.35 });
+		// Parte appena fuori dal bordo sinistro della riga, che lo ritaglia (overflow hidden).
+		gsap.set(cards, { x: () => -lista.clientWidth, willChange: 'transform' });
 		lista.style.overflowX = 'hidden';
 
 		const avvia = () => {
 			gsap.to(cards, {
 				x: 0,
-				opacity: 1,
-				duration: 0.95,
-				stagger: 0.1,
-				ease: 'power3.out',
+				duration: 2,
+				ease: 'expo.out',
 				onComplete() {
 					lista.style.overflowX = '';
-					gsap.set(cards, { clearProps: 'transform,opacity' });
+					gsap.set(cards, { clearProps: 'transform,willChange' });
 					aggiorna();
 				},
 			});
