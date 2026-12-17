@@ -67,7 +67,7 @@ Restano visibili in pagina come `[SEGNAPOSTO: …]` finché non arrivano i conte
 
 - SVG del logo e nomi dei caratteri del marchio (serif delle copertine, mono della tagline)
 - Foto del quarto capo (Gucci by Tom Ford, Fall / Winter 1997, Mary Jane pumps) e i campi del cartellino di Gucci e Chloé. Le tre foto arrivate sono del negozio (confermato il 17/12); per Alaïa serve il file originale al posto del ritaglio
-- Numero WhatsApp del negozio e messaggio precompilato: vanno in `src/data/contatti.ts`. Finché manca il numero, il pulsante «Proponi i tuoi capi» non porta da nessuna parte e sotto compare il segnaposto
+- Numero WhatsApp del negozio e messaggio precompilato: vanno in `src/data/contatti.ts`. Finché manca il numero, il pulsante «Proponi i tuoi capi» non apre WhatsApp (niente segnaposto in pagina)
 - Cerca e area personale: comportamento nella simulazione
 - Prezzi di Gucci (pantaloni e Mary Jane) e Chloé, e i loro campi del cartellino: finché mancano, quei capi non si aggiungono al carrello
 - Pagina Abbigliamento: elenco di tutti i capi o attesa delle sottocategorie

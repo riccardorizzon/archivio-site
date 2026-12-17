@@ -26,8 +26,48 @@ const { livello: Titolo = 'h2' } = Astro.props;
 			<p>Offriamo un servizio di valutazione, selezione e autenticazione, valorizzando l’identità e la storia di ogni pezzo.</p>
 		</div>
 		<div class="mt-10 xl:mt-auto xl:pt-10">
-			<a href={linkWhatsapp} target={linkWhatsapp && '_blank'} rel={linkWhatsapp && 'noopener'} data-segnaposto={linkWhatsapp ? undefined : ''} class="pulsante w-full max-w-[34rem] xl:w-[min(34cqw,30rem)]">Proponi i tuoi capi</a>
-			{!linkWhatsapp && <p class="segnaposto mt-5 block w-fit text-carta!">Segnaposto · numero WhatsApp del negozio</p>}
+			{/* overflow solo sul guscio dello slide: mt-auto resta come prima, così il pulsante non scende. */}
+			<div class="overflow-hidden" data-vendi-pulsante-wrap>
+				<a
+					href={linkWhatsapp}
+					target={linkWhatsapp && '_blank'}
+					rel={linkWhatsapp && 'noopener'}
+					data-vendi-pulsante
+					class="pulsante w-full max-w-[34rem] will-change-transform xl:w-[min(34cqw,30rem)]"
+					>Proponi i tuoi capi</a
+				>
+			</div>
 		</div>
 	</div>
 </section>
+
+<script>
+	import { gsap } from 'gsap';
+
+	const ridotto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+	const wrap = document.querySelector<HTMLElement>('[data-vendi-pulsante-wrap]');
+	const pulsante = document.querySelector<HTMLElement>('[data-vendi-pulsante]');
+
+	/* Parte quando il pulsante stesso entra in vista (non tutta la sezione: sulla home è alta e l’animazione finiva sulla foto).
+	   Da sinistra verso destra, fino alla posizione attuale. */
+	if (!ridotto && wrap && pulsante) {
+		gsap.set(pulsante, { xPercent: -110 });
+
+		const vista = new IntersectionObserver(
+			(entries) => {
+				if (!entries.some((e) => e.isIntersecting)) return;
+				vista.disconnect();
+				gsap.to(pulsante, {
+					xPercent: 0,
+					duration: 1.05,
+					ease: 'power3.out',
+					onComplete() {
+						gsap.set(pulsante, { clearProps: 'transform' });
+					},
+				});
+			},
+			{ threshold: 0.4, rootMargin: '0px 0px -8% 0px' },
+		);
+		vista.observe(wrap);
+	}
+</script>

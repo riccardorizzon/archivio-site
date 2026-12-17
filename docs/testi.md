@@ -10,7 +10,7 @@ Reference principale (17/12): `reference /Boudoir Archive è alla continua ricer
 
 **Testo:** Boudoir Archive è alla continua ricerca di pezzi distintivi, creazioni d’archivio e capi che raccontano la storia della moda. Offriamo un servizio di valutazione, selezione e autenticazione, valorizzando l’identità e la storia di ogni pezzo.
 
-**Pulsante:** Proponi i tuoi capi (dalla reference principale del 17/12; prima era «Proponi i tuoi pezzi»). Prende il posto di «scrivi qui» dello schizzo e apre WhatsApp; il numero è ancora un segnaposto (`src/data/contatti.ts`).
+**Pulsante:** Proponi i tuoi capi (dalla reference principale del 17/12; prima era «Proponi i tuoi pezzi»). Prende il posto di «scrivi qui» dello schizzo e apre WhatsApp quando il numero è in `src/data/contatti.ts`.
 
 **Impaginazione** (riferimento del 17/12: `reference /reference testo sull'immaginedella sezione vendi a noi.heic`):
 - Foto a tutta larghezza come sfondo: modella in abito bianco tra le siepi, a destra del centro. Il lato sinistro è scuro.
