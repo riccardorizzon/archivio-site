@@ -15,6 +15,8 @@ const { capo } = Astro.props;
 	Niente @container per fissarle un minimo: Safari azzera i margini e i padding in % dei figli.
 	h-full: nella riga le polaroid restano alte uguali anche quando una didascalia ha una riga in meno.
 -->
+{/* Tutta la polaroid porta alla scheda. L'immagine ha alt vuoto: il nome lo dice già la didascalia, letta una volta sola. Contorno del focus all'interno, perché la riga con overflow lo taglierebbe. */}
+<a href={`/capi/${capo.slug}`} class="block h-full -outline-offset-2">
 <figure class="cornice flex h-full flex-col rounded-[2px] bg-filo pt-[6%]">
 	<!-- Margine e quadrato su due elementi: in WebKit aspect-ratio su un elemento flex con margini in % non dà un quadrato. -->
 	<div class="px-[5.6%]">
@@ -23,7 +25,7 @@ const { capo } = Astro.props;
 				capo.foto ? (
 					<Image
 						src={capo.foto}
-						alt={`${capo.marca.join(' ')} — ${capo.nome}`}
+						alt=""
 						widths={[320, 480, 640, 960]}
 						sizes="(min-width: 1024px) 20rem, (min-width: 640px) 42vw, 72vw"
 						class="size-full object-contain"
@@ -40,6 +42,7 @@ const { capo } = Astro.props;
 		<span class="block">{capo.nome}</span>
 	</figcaption>
 </figure>
+</a>
 
 <style>
 	/* Cartoncino invecchiato: angoli ingialliti e grana, al posto della foto del riferimento (anteprima Adobe Stock, non utilizzabile). */

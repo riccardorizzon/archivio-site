@@ -1,6 +1,6 @@
 # Piano di lavoro — Boudoir Archive
 
-Stato: **Fase 4 — Vendi a noi**, fatta il 17/12 e in attesa di conferma: sezione in home e pagina `/vendi-a-noi`, con la foto del giardino, il testo del negozio e il pulsante WhatsApp (numero ancora segnaposto). Resta da fare P3b, cioè scheda del capo e carrello finto: P4 è partita prima su tua richiesta.
+Stato: **Fase 3b — scheda del capo e carrello finto**, fatta il 17/12 e in attesa di conferma. Anche la Fase 4 (Vendi a noi) è fatta; il numero WhatsApp arriva più avanti. Prossima fase: P5, cioè Chi siamo, Rimani in contatto e footer.
 Fonte: due schizzi in `reference /`. La cartella ha uno spazio finale nel nome ed è esclusa da git.
 
 ## Decisioni prese (16/12/2026)
@@ -17,6 +17,7 @@ Fonte: due schizzi in `reference /`. La cartella ha uno spazio finale nel nome e
 | Tenda | Vermiglio, logo color carta, si apre dal basso verso l'alto (17/12) |
 | Cornice polaroid | Cartoncino invecchiato in CSS, misurato su un riferimento che è un'anteprima Adobe Stock e quindi non entra nel sito. Fascia in basso alta quanto la didascalia (17/12) |
 | Vendi a noi | Impaginazione dal riferimento a mano del 17/12, con spazi più regolari (17/12): testi allineati alla colonna delle altre sezioni, titolo su una riga largo quasi quanto la foto, testo nella parte nera sopra le siepi, che restano leggibili. Titolo e testi in carta sulla foto, eccezione alla regola dei titoli blu. Pulsante vermiglio con scritta carta in Roboto Mono grassetto da 20 px (testo grande per le WCAG, 3,55:1). Sotto i 1024 px la foto sta sopra (sui telefoni ritagliata 4:5 sulla modella, sui tablet intera) e i testi sotto su fondo inchiostro: a 768 px, sulla foto, il testo finiva sulle siepi illuminate. Foto: `reference /vendi a noi.JPG`, l'originale senza scritte |
+| Scheda e carrello | Ogni polaroid porta a `/capi/<slug>`: foto, campi del cartellino nel loro ordine, stato. Si aggiunge al carrello solo un capo disponibile e con prezzo (oggi solo Alaïa); senza prezzo resta il segnaposto. Carrello in `localStorage`, una volta per capo, in `src/scripts/carrello.ts`. Checkout dimostrativo: un solo pulsante, nessun campo di pagamento né di indirizzo, e la pagina dice che non si addebita nulla. Prezzi in euro, da confermare (17/12) |
 | Header mobile | Lente a sinistra accanto al menu, così il logo resta leggibile (default tenuto il 17/12) |
 | Materiali | In `reference /` (esclusa da git): logo PNG, foto d'apertura, foto per Chi siamo, tre screenshot del profilo Instagram. Entrano in `src/assets/` solo puliti (vedi `docs/design.md`, Foto). Il 17/12 sono arrivate tre foto di capi e le didascalie (`reference /immagini capi/`). Mancano: SVG del logo, nomi dei caratteri del marchio, foto del quarto capo. Il numero WhatsApp manca ancora (P4 fatta con segnaposto) |
 
@@ -66,6 +67,8 @@ Restano visibili in pagina come `[SEGNAPOSTO: …]` finché non arrivano i conte
 - Foto del quarto capo (Gucci by Tom Ford, Fall / Winter 1997, Mary Jane pumps) e i campi del cartellino di Gucci e Chloé. Le tre foto arrivate sono del negozio (confermato il 17/12); per Alaïa serve il file originale al posto del ritaglio
 - Numero WhatsApp del negozio e messaggio precompilato: vanno in `src/data/contatti.ts`. Finché manca il numero, il pulsante «Proponi i tuoi pezzi» non porta da nessuna parte e sotto compare il segnaposto
 - Cerca e area personale: comportamento nella simulazione
+- Prezzi di Gucci (pantaloni e Mary Jane) e Chloé, e i loro campi del cartellino: finché mancano, quei capi non si aggiungono al carrello
+- Pagina Abbigliamento: elenco di tutti i capi o attesa delle sottocategorie
 - Testo di "Chi siamo": prima bozza in `docs/testi.md` (17/12). Foto del team
 - Sottocategorie di Clothing, elenco Designers
 - Servizio newsletter e testo del consenso privacy
@@ -148,5 +151,5 @@ Nelle repository lette non ci sono installer `curl | bash` né codice offuscato.
 
 - P2: con l'arrivo di ScrollTrigger, `src/scripts/scroll.ts` passa da `autoRaf: true` a Lenis guidato da `gsap.ticker` (snippet ufficiale: `lenis.on('scroll', ScrollTrigger.update)`, `gsap.ticker.add(t => lenis.raf(t * 1000))`, `gsap.ticker.lagSmoothing(0)`). Altrimenti girano due cicli di frame.
 - P3: swipe orizzontale sulla riga Nuovi arrivi verificato il 17/12 con gesti reali (orizzontale, diagonale, verticale): `data-lenis-prevent-horizontal` funziona perché Lenis 1.3 calcola l'orientamento da ogni singolo gesto.
-- P3b: le polaroid diventano link alla scheda del capo; la scheda mostra i campi del cartellino (`src/data/capi.ts`).
+- P3b: fatta il 17/12. Per passare a Stripe o Shopify si cambia `src/scripts/carrello.ts` (stesse funzioni: `leggi`, `aggiungi`, `togli`, `svuota`, `ascolta`) e il pulsante di conferma in `src/pages/carrello.astro`.
 - P4: fatta il 17/12 in `src/components/VendiANoi.astro`, usata dalla home (h2) e da `/vendi-a-noi` (h1). La sezione non ha ancora l'ingresso GSAP: arriva insieme a quello delle altre sezioni.

@@ -15,7 +15,7 @@ La struttura della pagina viene dagli schizzi del 16/12/2026 (vedi `docs/piano.m
 
 ## Vendita: simulazione
 
-Per ora la vendita è una simulazione (decisa il 17/12/2026, opzione A): carrello finto nel browser, senza servizi esterni. Il checkout non incassa nulla e lo dice in pagina. Il codice del carrello sta in un punto solo, così si potrà sostituire con Stripe o Shopify senza toccare le pagine.
+Per ora la vendita è una simulazione (decisa il 17/12/2026, opzione A): carrello finto nel browser, senza servizi esterni. Il checkout non incassa nulla e lo dice in pagina. Il codice del carrello sta in un punto solo (`src/scripts/carrello.ts`), così si potrà sostituire con Stripe o Shopify senza toccare le pagine. Il checkout dimostrativo non ha campi di pagamento né di indirizzo: un pulsante di conferma e un messaggio che dice che non si è addebitato nulla. Il numero del carrello nell'header è in inchiostro, non in vermiglio.
 
 ## Cosa non si pubblica
 

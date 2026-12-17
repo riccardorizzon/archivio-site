@@ -1,0 +1,90 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { capi, acquistabile } from '../data/capi';
+import { euro } from '../scripts/carrello';
+---
+
+<Base title="Carrello">
+	<section class="mx-auto max-w-[56rem] px-5 py-16 md:px-10 md:py-24">
+		<h1 class="text-5xl md:text-6xl">Carrello</h1>
+		<p class="etichetta mt-6 text-grafite">Simulazione: il sito non chiede né addebita alcun pagamento.</p>
+
+		<p data-vuoto class="mt-12 text-lg">Il carrello è vuoto. <a href="/#nuovi-arrivi" class="text-blu underline underline-offset-4">Guarda i nuovi arrivi</a></p>
+
+		{/* Tutti i capi acquistabili sono già in pagina, nascosti: lo script mostra quelli nel carrello. Così prezzi e foto restano quelli del catalogo. */}
+		<ul data-righe hidden class="mt-12 border-t border-filo">
+			{
+				capi.filter(acquistabile).map((capo) => (
+					<li data-slug={capo.slug} data-prezzo={capo.prezzo} hidden class="grid grid-cols-[5rem_1fr] items-start gap-5 border-b border-filo py-5 md:grid-cols-[6rem_1fr_auto]">
+						<div class="flex aspect-square items-center justify-center bg-white">{capo.foto && <Image src={capo.foto} alt="" width={192} class="size-full object-contain" />}</div>
+						<a href={`/capi/${capo.slug}`} lang="en" class="font-mono text-[0.8125rem] leading-[1.5] tracking-[0.1em] uppercase hover:text-blu">
+							<span class="block font-bold">{capo.marca.join(' ')}</span>
+							<span class="block">{capo.collezione}</span>
+							<span class="block">{capo.nome}</span>
+						</a>
+						<div class="col-start-2 flex items-center justify-between gap-6 md:col-start-3 md:flex-col md:items-end">
+							<span class="font-mono text-lg tabular-nums">{euro.format(capo.prezzo!)}</span>
+							<button type="button" data-togli class="etichetta text-grafite underline underline-offset-4 hover:text-inchiostro">Rimuovi<span class="sr-only"> {capo.nome}</span></button>
+						</div>
+					</li>
+				))
+			}
+		</ul>
+
+		<div data-riepilogo hidden class="mt-10">
+			<p class="flex items-baseline justify-between gap-6">
+				<span class="etichetta text-grafite">Totale</span>
+				<span data-totale class="font-mono text-2xl tabular-nums"></span>
+			</p>
+			<button type="button" data-conferma class="mt-10 inline-flex min-h-14 w-full items-center justify-center bg-vermiglio px-7 font-mono text-xl font-bold tracking-wide text-carta transition-colors duration-150 hover:bg-inchiostro md:w-auto">
+				Conferma ordine (dimostrazione)
+			</button>
+		</div>
+
+		<div data-confermato hidden class="mt-12 border border-filo p-6 md:p-8">
+			<h2 tabindex="-1" class="text-3xl">Ordine simulato</h2>
+			<p class="mt-4 text-lg leading-relaxed">Grazie. Questa è una dimostrazione: nessun ordine è stato inviato e nessun pagamento è stato addebitato.</p>
+		</div>
+	</section>
+</Base>
+
+<script>
+	import { ascolta, togli, svuota, euro } from '../scripts/carrello';
+	const lista = document.querySelector<HTMLElement>('[data-righe]')!;
+	const righe = [...document.querySelectorAll<HTMLLIElement>('[data-slug]')];
+	const vuoto = document.querySelector<HTMLElement>('[data-vuoto]')!;
+	const riepilogo = document.querySelector<HTMLElement>('[data-riepilogo]')!;
+	const totale = document.querySelector<HTMLElement>('[data-totale]')!;
+	const confermato = document.querySelector<HTMLElement>('[data-confermato]')!;
+
+	// Gli slug sconosciuti, venduti o senza prezzo non hanno una riga: restano fuori anche dal totale.
+	ascolta((slugs) => {
+		let somma = 0;
+		for (const riga of righe) {
+			riga.hidden = !slugs.includes(riga.dataset.slug!);
+			if (!riga.hidden) somma += Number(riga.dataset.prezzo);
+		}
+		const pieno = righe.some((r) => !r.hidden);
+		// Un capo aggiunto dopo la conferma (anche da un'altra scheda) chiude il messaggio dell'ordine simulato.
+		if (pieno) confermato.hidden = true;
+		vuoto.hidden = pieno || !confermato.hidden;
+		riepilogo.hidden = !pieno;
+		lista.hidden = !pieno;
+		totale.textContent = euro.format(somma);
+	});
+
+	// La riga tolta sparisce col suo pulsante: il focus passa al capo successivo o al link del carrello vuoto.
+	for (const riga of righe)
+		riga.querySelector('[data-togli]')!.addEventListener('click', () => {
+			togli(riga.dataset.slug!);
+			(righe.find((r) => !r.hidden)?.querySelector('button') ?? vuoto.querySelector('a'))!.focus();
+		});
+
+	document.querySelector('[data-conferma]')!.addEventListener('click', () => {
+		confermato.hidden = false;
+		svuota();
+		// Il focus va sul titolo, che dà un nome al messaggio letto dopo.
+		confermato.querySelector('h2')!.focus();
+	});
+</script>

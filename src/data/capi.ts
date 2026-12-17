@@ -66,3 +66,6 @@ export const capi: Capo[] = [
 		stato: 'disponibile',
 	},
 ];
+
+/** Nella simulazione si compra solo un capo disponibile e con il prezzo: senza prezzo resta il SEGNAPOSTO. */
+export const acquistabile = (capo: Capo) => capo.stato === 'disponibile' && capo.prezzo !== undefined;

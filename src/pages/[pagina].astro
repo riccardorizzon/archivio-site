@@ -4,12 +4,11 @@ import Base from '../layouts/Base.astro';
 // Quando una pagina ha un file suo, togliere qui la sua voce.
 export function getStaticPaths() {
 	return [
-		{ params: { pagina: 'abbigliamento' }, props: { titolo: 'Abbigliamento', fase: 'Fase 3' } },
+		{ params: { pagina: 'abbigliamento' }, props: { titolo: 'Abbigliamento', fase: 'sottocategorie da decidere' } },
 		{ params: { pagina: 'designer' }, props: { titolo: 'Designer', fase: 'da pianificare' } },
 		{ params: { pagina: 'chi-siamo' }, props: { titolo: 'Chi siamo', fase: 'Fase 5' } },
 		{ params: { pagina: 'cerca' }, props: { titolo: 'Cerca', fase: 'da pianificare' } },
 		{ params: { pagina: 'area-personale' }, props: { titolo: 'Area personale', fase: 'Fase 3, simulazione' } },
-		{ params: { pagina: 'carrello' }, props: { titolo: 'Carrello', fase: 'Fase 3, simulazione' } },
 	];
 }
 
