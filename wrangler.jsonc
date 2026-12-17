@@ -1,0 +1,11 @@
+{
+  // Pubblicazione su Cloudflare Workers: solo i file statici della build di Astro.
+  "name": "archivio-site",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": "./dist"
+  },
+  // Indirizzi workers.dev spenti finché il sito non è protetto o non ha il suo dominio.
+  "workers_dev": false,
+  "preview_urls": false
+}
