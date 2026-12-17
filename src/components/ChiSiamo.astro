@@ -1,7 +1,4 @@
 ---
-import { Image } from 'astro:assets';
-import foto from '../assets/foto/chi-siamo.jpg';
-
 interface Props {
 	/** h1 sulla pagina /chi-siamo, h2 in home. */
 	livello?: 'h1' | 'h2';
@@ -10,11 +7,11 @@ const { livello: Titolo = 'h2' } = Astro.props;
 ---
 
 {/*
-	Reference del 17/12 (`reference /reference about us.png`): fondo blu del logo, tutto centrato in Roboto Mono, titolo arancio in grassetto e testo bianco.
-	Il titolo arancio sul blu vale 1,9:1, sotto il minimo WCAG: scelto il 17/12 come eccezione, da rivedere in P6. Il testo carta sul blu vale 5,2:1.
-	Sotto il testo, la foto del negozio a tutta larghezza (deciso il 17/12, in home e sulla pagina); sui telefoni ritagliata 4:5 sulla modella.
+	Tutto centrato in Roboto Mono: fondo carta del sito, titolo arancio, corpo in blu (il blu che prima era lo sfondo).
+	Il titolo arancio sulla carta vale ~2,4:1, sotto il minimo WCAG: eccezione del 17/12, da rivedere in P6. Il blu sulla carta vale 4,7:1.
+	La foto sotto il testo è stata tolta il 17/12: tra About Boudoir e Between Us non ci va nulla; la foto del team resta segnaposto.
 */}
-<section id="chi-siamo" aria-labelledby="titolo-chi-siamo" class="bg-blu font-mono text-carta">
+<section id="chi-siamo" aria-labelledby="titolo-chi-siamo" class="bg-carta font-mono text-blu">
 	<div class="mx-auto max-w-[56rem] px-5 py-24 text-center md:px-10 md:py-36">
 		<Titolo id="titolo-chi-siamo" class="font-mono text-[clamp(1.75rem,2.6vw,2.5rem)] font-bold text-arancio">About Boudoir</Titolo>
 		<div class="mt-10 space-y-6 text-[0.9375rem] leading-[1.7] text-balance md:mt-12 md:text-base">
@@ -24,5 +21,4 @@ const { livello: Titolo = 'h2' } = Astro.props;
 			<p>Attraverso un servizio sartoriale dedicato offriamo la possibilità di adattare ogni creazione alla propria fisicità, ritrovando il piacere di indossare qualcosa che sembri fatto appositamente per sé.</p>
 		</div>
 	</div>
-	<Image src={foto} alt="" widths={[640, 960, 1280, 1920, 2560, 3000]} sizes="(min-width: 768px) 100vw, 188vw" class="block aspect-[4/5] w-full object-cover object-[63%_50%] md:aspect-[3/2] md:object-center" />
 </section>
