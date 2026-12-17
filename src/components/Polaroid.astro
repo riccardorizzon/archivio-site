@@ -9,26 +9,46 @@ interface Props {
 const { capo } = Astro.props;
 ---
 
-<!-- h-full: nella riga le polaroid restano alte uguali anche quando una didascalia ha una riga in meno. -->
-<figure class="h-full border border-filo bg-white p-[5%]">
-	<div class="flex aspect-square items-center justify-center bg-white outline outline-1 -outline-offset-1 outline-filo">
-		{
-			capo.foto ? (
-				<Image
-					src={capo.foto}
-					alt={`${capo.marca.join(' ')} — ${capo.nome}`}
-					widths={[320, 480, 640, 960]}
-					sizes="(min-width: 1024px) 20rem, (min-width: 640px) 42vw, 72vw"
-					class="size-full object-contain"
-				/>
-			) : (
-				<span class="segnaposto">Segnaposto · foto in arrivo</span>
-			)
-		}
+<!--
+	Cornice misurata sul riferimento (17/12): cartoncino 663×781, lati 5,6%, alto 6%, fascia in basso 22%.
+	La fascia è alta quanto la didascalia: con quattro righe supera il 22%, con tre su tablet scende fino a circa il 19%.
+	Niente @container per fissarle un minimo: Safari azzera i margini e i padding in % dei figli.
+	h-full: nella riga le polaroid restano alte uguali anche quando una didascalia ha una riga in meno.
+-->
+<figure class="cornice flex h-full flex-col rounded-[2px] bg-filo pt-[6%]">
+	<!-- Margine e quadrato su due elementi: in WebKit aspect-ratio su un elemento flex con margini in % non dà un quadrato. -->
+	<div class="px-[5.6%]">
+		<div class="flex aspect-square items-center justify-center bg-white">
+			{
+				capo.foto ? (
+					<Image
+						src={capo.foto}
+						alt={`${capo.marca.join(' ')} — ${capo.nome}`}
+						widths={[320, 480, 640, 960]}
+						sizes="(min-width: 1024px) 20rem, (min-width: 640px) 42vw, 72vw"
+						class="size-full object-contain"
+					/>
+				) : (
+					<span class="segnaposto">Segnaposto · foto in arrivo</span>
+				)
+			}
+		</div>
 	</div>
-	<figcaption lang="en" class="pt-4 pb-2 font-mono text-[0.75rem] leading-[1.45] tracking-[0.12em] text-inchiostro uppercase">
+	<figcaption lang="en" class="flex-1 border-t border-black/[0.06] bg-black/[0.02] px-[5.6%] pt-4 pb-3 font-mono text-[0.75rem] leading-[1.45] tracking-[0.12em] text-inchiostro uppercase">
 		{capo.marca.map((riga) => <span class="block font-bold">{riga}</span>)}
 		<span class="block">{capo.collezione}</span>
 		<span class="block">{capo.nome}</span>
 	</figcaption>
 </figure>
+
+<style>
+	/* Cartoncino invecchiato: angoli ingialliti e grana, al posto della foto del riferimento (anteprima Adobe Stock, non utilizzabile). */
+	.cornice {
+		background-image:
+			radial-gradient(9% 7% at 0 0, rgb(176 158 112 / 0.45), transparent),
+			radial-gradient(8% 6% at 100% 0, rgb(176 158 112 / 0.4), transparent),
+			radial-gradient(12% 8% at 0 100%, rgb(176 158 112 / 0.5), transparent),
+			radial-gradient(9% 6% at 100% 100%, rgb(176 158 112 / 0.45), transparent),
+			url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .33 0 0 0 0 .25 .3 0 0 0 -.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+	}
+</style>

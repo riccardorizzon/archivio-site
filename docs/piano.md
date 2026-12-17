@@ -15,6 +15,7 @@ Fonte: due schizzi in `reference /`. La cartella ha uno spazio finale nel nome e
 | Apertura | Header dopo la foto. Logo a due colori: su desktop a sinistra, sul muro; su mobile al 59% dell'altezza, sopra le ginocchia, come nel riquadro di riferimento che hai mandato, largo il 72% dello schermo e tutto dentro la parte scura della foto; col telefono in orizzontale come su desktop (17/12) |
 | Titoli | h1–h3 in blu (17/12) |
 | Tenda | Vermiglio, logo color carta, si apre dal basso verso l'alto (17/12) |
+| Cornice polaroid | Cartoncino invecchiato in CSS, misurato su un riferimento che è un'anteprima Adobe Stock e quindi non entra nel sito. Fascia in basso alta quanto la didascalia (17/12) |
 | Header mobile | Lente a sinistra accanto al menu, così il logo resta leggibile (default tenuto il 17/12) |
 | Materiali | In `reference /` (esclusa da git): logo PNG, foto d'apertura, foto per Chi siamo, tre screenshot del profilo Instagram. Entrano in `src/assets/` solo puliti (vedi `docs/design.md`, Foto). Il 17/12 sono arrivate tre foto di capi e le didascalie (`reference /immagini capi/`). Mancano: SVG del logo, nomi dei caratteri del marchio, foto del quarto capo. Il numero WhatsApp arriva in P4 |
 
