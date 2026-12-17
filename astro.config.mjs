@@ -10,5 +10,8 @@ export default defineConfig({
     plugins: [tailwindcss()]
   },
 
-  integrations: [react()]
+  integrations: [react()],
+
+  // La barra di sviluppo di Astro copriva l'angolo del sito durante le revisioni.
+  devToolbar: { enabled: false }
 });

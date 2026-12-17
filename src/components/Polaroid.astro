@@ -1,0 +1,34 @@
+---
+import { Image } from 'astro:assets';
+import type { Capo } from '../data/capi';
+
+interface Props {
+	capo: Capo;
+}
+
+const { capo } = Astro.props;
+---
+
+<!-- h-full: nella riga le polaroid restano alte uguali anche quando una didascalia ha una riga in meno. -->
+<figure class="h-full border border-filo bg-white p-[5%]">
+	<div class="flex aspect-square items-center justify-center bg-white outline outline-1 -outline-offset-1 outline-filo">
+		{
+			capo.foto ? (
+				<Image
+					src={capo.foto}
+					alt={`${capo.marca.join(' ')} — ${capo.nome}`}
+					widths={[320, 480, 640, 960]}
+					sizes="(min-width: 1024px) 20rem, (min-width: 640px) 42vw, 72vw"
+					class="size-full object-contain"
+				/>
+			) : (
+				<span class="segnaposto">Segnaposto · foto in arrivo</span>
+			)
+		}
+	</div>
+	<figcaption lang="en" class="pt-4 pb-2 font-mono text-[0.75rem] leading-[1.45] tracking-[0.12em] text-inchiostro uppercase">
+		{capo.marca.map((riga) => <span class="block font-bold">{riga}</span>)}
+		<span class="block">{capo.collezione}</span>
+		<span class="block">{capo.nome}</span>
+	</figcaption>
+</figure>

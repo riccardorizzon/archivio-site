@@ -47,10 +47,10 @@ I colori vengono dal logo, campionati sui pixel. Il marchio ha due colori, rosso
 | Ruolo | Colore | Contrasto su carta | Uso |
 |---|---|---|---|
 | Carta | `#f5f4ef` | — | Sfondo (lo stesso del logo) |
-| Inchiostro | `#1c1915` | 15,9:1 | Tutto il testo corrente |
+| Inchiostro | `#1c1915` | 15,9:1 | Testo corrente e voci del menu |
 | Grafite | `#5c564c` | 6,6:1 | Testo secondario |
 | Vermiglio | `#e44c2a` | 3,55:1 | Logo, titoli grandi (almeno 24px), focus, stato attivo. **Mai per testo piccolo** |
-| Blu | `#2e5bff` | 4,70:1 | Etichette mono piccole e link, come la tagline del logo |
+| Blu | `#2e5bff` | 4,70:1 | Titoli h1–h3 (deciso il 17/12), etichette mono piccole e link come la tagline del logo. I link nel testo vanno sottolineati, per distinguerli dai titoli |
 | Filo | `#dcd9d0` | — | Bordi da 1px |
 
 - Niente gradienti, niente viola, niente vetro smerigliato. Angoli quasi retti, al massimo 2px. Ombre assenti.
@@ -65,6 +65,8 @@ I colori vengono dal logo, campionati sui pixel. Il marchio ha due colori, rosso
 - Solo foto vere, fornite dal negozio. Finché un file manca, al suo posto marca e codice del capo con la dicitura `SEGNAPOSTO`.
 - Mai immagini generate o di repertorio per i capi. Mai ritagli dagli screenshot di Instagram: sono foto di sfilata e d'archivio di terzi, e la repository è pubblica.
 - Ogni foto entra in `src/assets/foto/` ridotta a 3000px, convertita in sRGB e senza EXIF, XMP o GPS (gli originali sono in Adobe RGB).
+- Foto dei capi: in `src/assets/capi/`, quadrate 1200×1200 su fondo bianco, con il capo che occupa circa l'84% del lato. Anche queste sono in sRGB e senza metadati.
+- Eccezione provvisoria (17/12): la foto Alaïa è ritagliata da uno screenshot di un post del negozio, che hai messo in `reference /immagini capi/`. Va sostituita con il file originale prima della pubblicazione.
 
 ## Movimento
 

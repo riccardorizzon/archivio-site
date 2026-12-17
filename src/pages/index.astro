@@ -3,22 +3,20 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import foto from '../assets/foto/apertura.jpg';
 import logo from '../assets/brand/logo-completo.png';
+import NuoviArrivi from '../components/NuoviArrivi.astro';
 ---
 
 <Base>
-	<section slot="apertura" id="apertura" class="relative grid h-svh min-h-[32rem] place-items-center overflow-hidden bg-inchiostro">
+	<section slot="apertura" id="apertura" class="relative h-svh min-h-[32rem] overflow-hidden bg-inchiostro">
 		{/* In verticale object-cover mostra la foto 3:2 larga 1,5 volte l'altezza: sizes deve dirlo, o il browser sceglie una versione troppo piccola. */}
 		<Image src={foto} alt="" widths={[640, 960, 1280, 1920, 2560, 3000]} sizes="(max-aspect-ratio: 3/2) 150vh, 100vw" loading="eager" fetchpriority="high" class="absolute inset-0 size-full object-cover object-[70%_50%] md:object-center" />
-		<h1 class="relative">
-			<Image src={logo} alt="Boudoir Archive" widths={[480, 720, 960, 1440]} sizes="(min-width: 768px) 44rem, 80vw" loading="eager" class="block h-auto w-[80vw] md:w-[44rem]" />
+		{/* Mobile: centrato al 59% dell'altezza, tra il fondo dello slip grigio e l'attacco del pavimento, come nel riquadro di riferimento del 17/12 (in verticale la foto non viene tagliata in altezza). Largo 50vw: un h1 assoluto con left 50% non può superare metà schermo. Desktop: sul muro a sinistra, lontano dalla modella. */}
+		<h1 class="absolute top-[59%] left-1/2 -translate-x-1/2 -translate-y-1/2 md:top-1/2 md:left-[5vw] md:translate-x-0">
+			<Image src={logo} alt="Boudoir Archive" widths={[480, 720, 960, 1440]} sizes="(min-width: 768px) min(38rem, 42vw), 50vw" loading="eager" class="block h-auto w-[50vw] md:w-[min(38rem,42vw)]" />
 		</h1>
 	</section>
 
-	<section id="nuovi-arrivi" class="mx-auto max-w-[90rem] border-b border-filo px-5 py-16 md:px-10 md:py-24">
-		<p class="etichetta mb-4 text-grafite">01</p>
-		<h2 class="text-4xl md:text-5xl">Nuovi arrivi</h2>
-		<p class="segnaposto mt-6">Segnaposto · riga di 4 capi con freccia — Fase 3</p>
-	</section>
+	<NuoviArrivi />
 
 	<section id="vendi-a-noi" class="mx-auto max-w-[90rem] border-b border-filo px-5 py-16 md:px-10 md:py-24">
 		<p class="etichetta mb-4 text-grafite">02</p>

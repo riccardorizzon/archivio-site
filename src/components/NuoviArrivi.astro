@@ -1,0 +1,61 @@
+---
+import { capi } from '../data/capi';
+import Polaroid from './Polaroid.astro';
+---
+
+<section id="nuovi-arrivi" class="mx-auto max-w-[90rem] border-b border-filo px-5 py-16 md:px-10 md:py-24" aria-labelledby="titolo-nuovi-arrivi">
+	<div class="flex items-end justify-between gap-6">
+		<div>
+			<p class="etichetta mb-4 text-grafite">01</p>
+			<h2 id="titolo-nuovi-arrivi" class="text-4xl md:text-5xl">Nuovi arrivi</h2>
+		</div>
+		<!-- Icone: Lucide (ISC; alcune da Feather, MIT). Testo delle licenze in docs/licenze.md -->
+		<div data-arrivi-nav class="[&[hidden]]:hidden">
+			<div class="flex">
+				<button type="button" aria-label="Capi precedenti" class="flex size-11 items-center justify-center text-inchiostro hover:text-vermiglio disabled:opacity-30">
+					<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+				</button>
+				<button type="button" aria-label="Capi successivi" class="flex size-11 items-center justify-center text-inchiostro hover:text-vermiglio disabled:opacity-30">
+					<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+				</button>
+			</div>
+		</div>
+	</div>
+
+	{/* `data-lenis-prevent-horizontal`: i gesti orizzontali sulla riga restano nativi, quelli verticali scorrono la pagina con Lenis. */}
+	<ul
+		data-arrivi
+		data-lenis-prevent-horizontal
+		aria-label="Nuovi arrivi"
+		class="mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden -mx-5 px-5 scroll-px-5 md:-mx-10 md:px-10 md:scroll-px-10 lg:mx-0 lg:px-0 lg:scroll-px-0"
+	>
+		{
+			capi.map((capo) => (
+				<li class="w-[72vw] flex-none snap-start sm:w-[42vw] lg:w-[calc((100%-3*1.25rem)/4)]">
+					<Polaroid capo={capo} />
+				</li>
+			))
+		}
+	</ul>
+</section>
+
+<script>
+	const lista = document.querySelector<HTMLElement>('[data-arrivi]')!;
+	const nav = document.querySelector<HTMLElement>('[data-arrivi-nav]')!;
+	const [indietro, avanti] = nav.querySelectorAll<HTMLButtonElement>('button');
+	const ridotto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+	const passo = () => lista.querySelector('li')!.getBoundingClientRect().width + parseFloat(getComputedStyle(lista).columnGap);
+	const scorri = (verso: number) => lista.scrollBy({ left: verso * passo(), behavior: ridotto ? 'auto' : 'smooth' });
+	indietro.addEventListener('click', () => scorri(-1));
+	avanti.addEventListener('click', () => scorri(1));
+	// Le frecce servono solo se la riga trabocca: su desktop i 4 capi stanno tutti in vista.
+	const aggiorna = () => {
+		const max = lista.scrollWidth - lista.clientWidth;
+		nav.hidden = max <= 1;
+		indietro.disabled = lista.scrollLeft <= 1;
+		avanti.disabled = lista.scrollLeft >= max - 1;
+	};
+	lista.addEventListener('scroll', aggiorna, { passive: true });
+	new ResizeObserver(aggiorna).observe(lista);
+	aggiorna();
+</script>

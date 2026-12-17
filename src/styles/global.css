@@ -39,6 +39,7 @@
 	h1,
 	h2,
 	h3 {
+		color: var(--color-blu);
 		font-family: var(--font-serif);
 		font-weight: 400;
 		text-wrap: balance;

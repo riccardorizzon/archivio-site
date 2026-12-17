@@ -1,11 +1,11 @@
 # Piano di lavoro — Boudoir Archive
 
-Stato: **Fase 1 bis — identità**. Guscio con logo, foto d'apertura, colori e caratteri del marchio, in attesa della tua revisione.
+Stato: **Fase 3a — Nuovi arrivi**. Riga di polaroid con i tre capi arrivati e un segnaposto, in attesa della tua revisione. Ordine cambiato il 17/12: prima i capi, poi la tenda (resto di P2).
 
-Da confermare con gli screenshot di questo giro (punti rimandati il 17/12 all'arrivo dei materiali):
-1. Header su mobile: lente a sinistra (logo più grande) o a destra come nello schizzo (logo più piccolo).
-2. Colori e caratteri proposti in `docs/design.md`, numerazione delle sezioni (01, 02, 03).
-3. Header sopra la foto d'apertura o dopo; logo a due colori o color carta sulla foto; logo centrato (copre la modella) o spostato.
+Da confermare con gli screenshot di questo giro:
+1. Riga Nuovi arrivi: polaroid, didascalie, frecce solo dove la riga trabocca.
+2. Colori e caratteri in `docs/design.md`: restano proposte finché non arrivano i nomi dei caratteri del marchio.
+3. Tagline blu sotto il logo d'apertura: su mobile si legge poco sul pavimento scuro; proposta di toglierla sotto i 768 px.
 Fonte: due schizzi in `reference /`. La cartella ha uno spazio finale nel nome ed è esclusa da git.
 
 ## Decisioni prese (16/12/2026)
@@ -16,8 +16,11 @@ Fonte: due schizzi in `reference /`. La cartella ha uno spazio finale nel nome e
 | Vendita | Simulazione, opzione A (17/12): carrello finto nel browser, nessun servizio esterno, checkout dimostrativo che non incassa. Sostituibile in seguito con Stripe o Shopify |
 | Vendi a noi, Chi siamo | Sia sezioni della home sia pagine proprie (17/12) |
 | Lingua | Italiano. Menu: Home, Abbigliamento, Designer, Vendi a noi, Chi siamo |
-| Nome | Boudoir Archive |
-| Materiali | In `reference /` (esclusa da git): logo PNG, foto d'apertura, foto per Chi siamo, tre screenshot del profilo Instagram. Entrano in `src/assets/` solo puliti (vedi `docs/design.md`, Foto). Mancano: foto dei capi, SVG del logo, nomi dei caratteri del marchio. Il numero WhatsApp arriva in P4 |
+| Nome | Boudoir Archive, anche per pacchetto, favicon e titolo (17/12). Astro resta il nome del motore e dei comandi (`astro dev`). La cartella locale e la repository GitHub mantengono il nome attuale finché non decidi |
+| Apertura | Header dopo la foto. Logo a due colori: su desktop a sinistra, sul muro; su mobile centrato al 59% dell'altezza, sopra le ginocchia, come nel riquadro di riferimento che hai mandato (17/12) |
+| Titoli | h1–h3 in blu (17/12) |
+| Header mobile | Lente a sinistra accanto al menu, così il logo resta leggibile (default tenuto il 17/12) |
+| Materiali | In `reference /` (esclusa da git): logo PNG, foto d'apertura, foto per Chi siamo, tre screenshot del profilo Instagram. Entrano in `src/assets/` solo puliti (vedi `docs/design.md`, Foto). Il 17/12 sono arrivate tre foto di capi e le didascalie (`reference /immagini capi/`). Mancano: SVG del logo, nomi dei caratteri del marchio, foto del quarto capo. Il numero WhatsApp arriva in P4 |
 
 ## Lo schizzo, blocco per blocco
 
@@ -62,7 +65,7 @@ Gli agenti che leggono lavorano in parallelo. Quelli che scrivono uno alla volta
 Restano visibili in pagina come `[SEGNAPOSTO: …]` finché non arrivano i contenuti veri.
 
 - SVG del logo e nomi dei caratteri del marchio (serif delle copertine, mono della tagline)
-- Foto dei capi per "Nuovi arrivi": ne servono 4 vere. I dati restano provvisori, presi dalle didascalie Instagram e marcati come tali
+- Foto del quarto capo (Gucci by Tom Ford, Fall / Winter 1997, Mary Jane pumps) e i campi del cartellino di Gucci e Chloé. Le tre foto arrivate sono del negozio (confermato il 17/12); per Alaïa serve il file originale al posto del ritaglio
 - Messaggio WhatsApp precompilato (il numero arriva in P4)
 - Cerca e area personale: comportamento nella simulazione
 - Testi di "Vendi a noi" e "About us", foto del team
@@ -146,6 +149,5 @@ Nelle repository lette non ci sono installer `curl | bash` né codice offuscato.
 ## Note tecniche per le fasi successive
 
 - P2: con l'arrivo di ScrollTrigger, `src/scripts/scroll.ts` passa da `autoRaf: true` a Lenis guidato da `gsap.ticker` (snippet ufficiale: `lenis.on('scroll', ScrollTrigger.update)`, `gsap.ticker.add(t => lenis.raf(t * 1000))`, `gsap.ticker.lagSmoothing(0)`). Altrimenti girano due cicli di frame.
-- P3: verificare che lo swipe orizzontale col trackpad sulla riga Nuovi arrivi non venga intercettato da Lenis.
-- P3: card a polaroid con didascalia mono; dati in `src/data/` con i campi del cartellino. Capi provvisori dalle didascalie Instagram, per esempio "Azzedine Alaïa, Autumn/Winter 1983, Lambskin bolero & skirt set" e "Gucci by Tom Ford, Fall/Winter 1997, Mary Jane pumps".
-- P6: favicon ricavata dal logo.
+- P3: swipe orizzontale sulla riga Nuovi arrivi verificato il 17/12 con gesti reali (orizzontale, diagonale, verticale): `data-lenis-prevent-horizontal` funziona perché Lenis 1.3 calcola l'orientamento da ogni singolo gesto.
+- P3b: le polaroid diventano link alla scheda del capo; la scheda mostra i campi del cartellino (`src/data/capi.ts`).
