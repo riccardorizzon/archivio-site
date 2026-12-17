@@ -20,15 +20,19 @@ const mancanti = [...colonne.flatMap((c) => c.voci.filter((v) => !v.href).map((v
 	Sotto i 768 px: foto sopra, testo sotto.
 */}
 <section id="newsletter" aria-labelledby="titolo-newsletter" class="bg-carta">
-	<div class="grid md:grid-cols-2">
-		<Image
-			src={fotoBetween}
-			alt=""
-			widths={[480, 720, 960, 1200, 1600, 2400]}
-			sizes="(min-width: 768px) 50vw, 100vw"
-			class="aspect-[4/5] h-full w-full object-cover object-[50%_20%] md:aspect-auto md:min-h-[32rem]"
-		/>
-		<div class="flex flex-col justify-center px-5 py-16 md:px-10 md:py-20 lg:px-16 lg:py-28">
+	{/* overflow-hidden: durante lo slide laterale foto e testo non escono dalla griglia. */}
+	<div class="grid overflow-hidden md:grid-cols-2">
+		<div class="overflow-hidden">
+			<Image
+				src={fotoBetween}
+				alt=""
+				widths={[480, 720, 960, 1200, 1600, 2400]}
+				sizes="(min-width: 768px) 50vw, 100vw"
+				data-newsletter-foto
+				class="aspect-[4/5] h-full w-full object-cover object-[50%_20%] md:aspect-auto md:min-h-[32rem] will-change-transform"
+			/>
+		</div>
+		<div data-newsletter-copy class="flex flex-col justify-center px-5 py-16 will-change-transform md:px-10 md:py-20 lg:px-16 lg:py-28">
 			{/* Testi da `reference /reference SOLO TESTO newsletter.png` (17/12). */}
 			<h2 id="titolo-newsletter" lang="en" class="text-5xl md:text-6xl">The Boudoir Circle</h2>
 			<p class="mt-5 max-w-md text-lg text-inchiostro">Scopri in anteprima le nuove acquisizioni di Boudoir, accedi a offerte riservate e ricevi inviti esclusivi ai nostri eventi.</p>
@@ -102,3 +106,33 @@ const mancanti = [...colonne.flatMap((c) => c.voci.filter((v) => !v.href).map((v
 		</div>
 	</div>
 </footer>
+
+<script>
+	import { gsap } from 'gsap';
+	import { ScrollTrigger } from 'gsap/ScrollTrigger';
+	import '../scripts/scroll';
+
+	const ridotto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+	const sezione = document.querySelector<HTMLElement>('#newsletter');
+	const foto = document.querySelector<HTMLElement>('[data-newsletter-foto]');
+	const copy = document.querySelector<HTMLElement>('[data-newsletter-copy]');
+
+	/* Prova: da About in giù, foto da sinistra e testo da destra si avvicinano al centro collo scroll.
+	   Progresso solo in avanti: a destinazione restano fermi anche risalendo. */
+	if (!ridotto && sezione && foto && copy) {
+		const tl = gsap.timeline({ paused: true });
+		tl.fromTo(foto, { xPercent: -55 }, { xPercent: 0, ease: 'none' }, 0);
+		tl.fromTo(copy, { xPercent: 45 }, { xPercent: 0, ease: 'none' }, 0);
+
+		let max = 0;
+		ScrollTrigger.create({
+			trigger: sezione,
+			start: 'top bottom',
+			end: 'top 22%',
+			onUpdate(self) {
+				if (self.progress > max) max = self.progress;
+				tl.progress(max);
+			},
+		});
+	}
+</script>
