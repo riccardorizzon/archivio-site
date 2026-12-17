@@ -50,7 +50,7 @@ I colori vengono dal logo, campionati sui pixel. Il marchio ha due colori, rosso
 | Inchiostro | `#1c1915` | 15,9:1 | Testo corrente e voci del menu |
 | Grafite | `#5c564c` | 6,6:1 | Testo secondario |
 | Vermiglio | `#e44c2a` | 3,55:1 | Logo, titoli grandi (almeno 24px), focus, stato attivo. **Mai per testo piccolo** |
-| Blu | `#2e5bff` | 4,70:1 | Titoli h1–h3 (deciso il 17/12), etichette mono piccole e link come la tagline del logo. I link nel testo vanno sottolineati, per distinguerli dai titoli |
+| Blu | `#2e5bff` | 4,70:1 | Titoli h1–h3 (deciso il 17/12; sulle foto scure i titoli sono in carta, come in Vendi a noi), etichette mono piccole e link come la tagline del logo. I link nel testo vanno sottolineati, per distinguerli dai titoli |
 | Filo | `#dcd9d0` | — | Bordi da 1px |
 
 - Niente gradienti, niente viola, niente vetro smerigliato. Unica eccezione, confermata il 17/12: le macchie della cornice polaroid. Angoli quasi retti, al massimo 2px. Ombre assenti.

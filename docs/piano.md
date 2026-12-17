@@ -1,6 +1,6 @@
 # Piano di lavoro — Boudoir Archive
 
-Stato: **Fase 2b — tenda di caricamento**, fatta: tenda vermiglio con il logo color carta, che sale e si apre dal basso verso l'alto in circa 0,9 s, alla prima pagina della sessione. Prossima fase: P3b, cioè scheda del capo e carrello finto.
+Stato: **Fase 4 — Vendi a noi**, fatta il 17/12 e in attesa di conferma: sezione in home e pagina `/vendi-a-noi`, con la foto del giardino, il testo del negozio e il pulsante WhatsApp (numero ancora segnaposto). Resta da fare P3b, cioè scheda del capo e carrello finto: P4 è partita prima su tua richiesta.
 Fonte: due schizzi in `reference /`. La cartella ha uno spazio finale nel nome ed è esclusa da git.
 
 ## Decisioni prese (16/12/2026)
@@ -16,8 +16,9 @@ Fonte: due schizzi in `reference /`. La cartella ha uno spazio finale nel nome e
 | Titoli | h1–h3 in blu (17/12) |
 | Tenda | Vermiglio, logo color carta, si apre dal basso verso l'alto (17/12) |
 | Cornice polaroid | Cartoncino invecchiato in CSS, misurato su un riferimento che è un'anteprima Adobe Stock e quindi non entra nel sito. Fascia in basso alta quanto la didascalia (17/12) |
+| Vendi a noi | Impaginazione dal riferimento a mano del 17/12, con spazi più regolari (17/12): testi allineati alla colonna delle altre sezioni, titolo su una riga largo quasi quanto la foto, testo nella parte nera sopra le siepi, che restano leggibili. Titolo e testi in carta sulla foto, eccezione alla regola dei titoli blu. Pulsante vermiglio con scritta carta in Roboto Mono grassetto da 20 px (testo grande per le WCAG, 3,55:1). Sotto i 1024 px la foto sta sopra (sui telefoni ritagliata 4:5 sulla modella, sui tablet intera) e i testi sotto su fondo inchiostro: a 768 px, sulla foto, il testo finiva sulle siepi illuminate. Foto: `reference /vendi a noi.JPG`, l'originale senza scritte |
 | Header mobile | Lente a sinistra accanto al menu, così il logo resta leggibile (default tenuto il 17/12) |
-| Materiali | In `reference /` (esclusa da git): logo PNG, foto d'apertura, foto per Chi siamo, tre screenshot del profilo Instagram. Entrano in `src/assets/` solo puliti (vedi `docs/design.md`, Foto). Il 17/12 sono arrivate tre foto di capi e le didascalie (`reference /immagini capi/`). Mancano: SVG del logo, nomi dei caratteri del marchio, foto del quarto capo. Il numero WhatsApp arriva in P4 |
+| Materiali | In `reference /` (esclusa da git): logo PNG, foto d'apertura, foto per Chi siamo, tre screenshot del profilo Instagram. Entrano in `src/assets/` solo puliti (vedi `docs/design.md`, Foto). Il 17/12 sono arrivate tre foto di capi e le didascalie (`reference /immagini capi/`). Mancano: SVG del logo, nomi dei caratteri del marchio, foto del quarto capo. Il numero WhatsApp manca ancora (P4 fatta con segnaposto) |
 
 ## Lo schizzo, blocco per blocco
 
@@ -34,7 +35,7 @@ Fonte: due schizzi in `reference /`. La cartella ha uno spazio finale nel nome e
 
 ## Fasi
 
-Ogni fase finisce con screenshot desktop, mobile e a movimento ridotto, poi con l'anteprima su `localhost:4321`. Si passa alla fase dopo solo con la tua conferma.
+Ogni fase finisce con l'anteprima su `localhost:4321`, che guardi tu: niente screenshot (deciso il 17/12). Si passa alla fase dopo solo con la tua conferma.
 
 | Fase | Contenuto |
 |---|---|
@@ -63,10 +64,9 @@ Restano visibili in pagina come `[SEGNAPOSTO: …]` finché non arrivano i conte
 
 - SVG del logo e nomi dei caratteri del marchio (serif delle copertine, mono della tagline)
 - Foto del quarto capo (Gucci by Tom Ford, Fall / Winter 1997, Mary Jane pumps) e i campi del cartellino di Gucci e Chloé. Le tre foto arrivate sono del negozio (confermato il 17/12); per Alaïa serve il file originale al posto del ritaglio
-- Messaggio WhatsApp precompilato (il numero arriva in P4)
+- Numero WhatsApp del negozio e messaggio precompilato: vanno in `src/data/contatti.ts`. Finché manca il numero, il pulsante «Proponi i tuoi pezzi» non porta da nessuna parte e sotto compare il segnaposto
 - Cerca e area personale: comportamento nella simulazione
-- Testo di "Vendi a noi": prima bozza in `docs/testi.md` (17/12). Testo di "Chi siamo": prima bozza in `docs/testi.md` (17/12). Foto del team
-- Foto di sfondo di "Vendi a noi": serve il file originale senza le scritte a mano (il riferimento ha l'impaginazione disegnata sopra)
+- Testo di "Chi siamo": prima bozza in `docs/testi.md` (17/12). Foto del team
 - Sottocategorie di Clothing, elenco Designers
 - Servizio newsletter e testo del consenso privacy
 - Contenuto delle 4 colonne del footer
@@ -149,7 +149,4 @@ Nelle repository lette non ci sono installer `curl | bash` né codice offuscato.
 - P2: con l'arrivo di ScrollTrigger, `src/scripts/scroll.ts` passa da `autoRaf: true` a Lenis guidato da `gsap.ticker` (snippet ufficiale: `lenis.on('scroll', ScrollTrigger.update)`, `gsap.ticker.add(t => lenis.raf(t * 1000))`, `gsap.ticker.lagSmoothing(0)`). Altrimenti girano due cicli di frame.
 - P3: swipe orizzontale sulla riga Nuovi arrivi verificato il 17/12 con gesti reali (orizzontale, diagonale, verticale): `data-lenis-prevent-horizontal` funziona perché Lenis 1.3 calcola l'orientamento da ogni singolo gesto.
 - P3b: le polaroid diventano link alla scheda del capo; la scheda mostra i campi del cartellino (`src/data/capi.ts`).
-- P4: impaginazione di Vendi a noi descritta in `docs/testi.md`. Da decidere allora:
-  - Titoli sulle foto: carta, non blu (eccezione alla regola dei titoli).
-  - Contrasto del pulsante: la scritta carta su vermiglio vale 3,55:1, quindi va scritta grande, almeno 24 px o 19 px in grassetto.
-  - Mobile: il riferimento mostra solo il desktop.
+- P4: fatta il 17/12 in `src/components/VendiANoi.astro`, usata dalla home (h2) e da `/vendi-a-noi` (h1). La sezione non ha ancora l'ingresso GSAP: arriva insieme a quello delle altre sezioni.

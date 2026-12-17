@@ -2,13 +2,13 @@
 
 Testi forniti dal negozio, da usare quando arriva la fase della sezione. Si riportano parola per parola; le modifiche si decidono insieme.
 
-## Vendi a noi (prima bozza, 17/12/2026) — Fase 4
+## Vendi a noi (17/12/2026) — Fase 4, in pagina
 
 **Titolo:** Dal tuo guardaroba al nostro archivio
 
 **Testo:** Boudoir Archive è alla continua ricerca di pezzi distintivi, creazioni d’archivio e capi che raccontano la storia della moda. Offriamo un servizio di valutazione, selezione e autenticazione, valorizzando l’identità e la storia di ogni pezzo.
 
-**Pulsante:** Proponi i tuoi pezzi (confermato dal riferimento di impaginazione del 17/12). Prende il posto di «scrivi qui» dello schizzo e apre WhatsApp; il numero arriva in P4.
+**Pulsante:** Proponi i tuoi pezzi (confermato dal riferimento di impaginazione del 17/12). Prende il posto di «scrivi qui» dello schizzo e apre WhatsApp; il numero è ancora un segnaposto (`src/data/contatti.ts`).
 
 **Impaginazione** (riferimento del 17/12: `reference /reference testo sull'immaginedella sezione vendi a noi.heic`):
 - Foto a tutta larghezza come sfondo: modella in abito bianco tra le siepi, a destra del centro. Il lato sinistro è scuro.
