@@ -2,7 +2,7 @@
 
 ## Caratteri
 
-Manrope e IBM Plex Mono, in `public/fonts/`, sono distribuiti con licenza SIL Open Font License 1.1. Il testo completo sta accanto ai file: `public/fonts/OFL-manrope.txt` e `public/fonts/OFL-ibm-plex-mono.txt`.
+Syne e IBM Plex Mono, in `public/fonts/`, sono distribuiti con licenza SIL Open Font License 1.1. Il testo completo sta accanto ai file: `public/fonts/OFL-syne.txt` e `public/fonts/OFL-ibm-plex-mono.txt`.
 
 ## Icone
 

@@ -7,14 +7,14 @@ const { livello: Titolo = 'h2' } = Astro.props;
 ---
 
 {/*
-	Tutto centrato, tutto in Manrope (titolo Light 42 px, corpo 17 px): fondo carta del sito, titolo arancio, corpo in blu (il blu che prima era lo sfondo).
+	Tutto centrato, tutto in Syne (titolo Medium 48 px, corpo 21 px su massimo 720 px): fondo carta del sito, titolo arancio, corpo in blu (il blu che prima era lo sfondo).
 	Il titolo arancio sulla carta vale ~2,4:1, sotto il minimo WCAG: eccezione del 17/12, da rivedere in P6. Il blu sulla carta vale 4,7:1.
 	La foto sotto il testo è stata tolta il 17/12: tra About Boudoir e Between Us non ci va nulla; la foto del team resta segnaposto.
 */}
 <section id="chi-siamo" aria-labelledby="titolo-chi-siamo" class="bg-carta text-blu">
-	<div class="mx-auto max-w-[56rem] px-5 py-24 text-center md:px-10 md:py-36">
-		<Titolo id="titolo-chi-siamo" class:list={[Titolo === 'h1' ? 'text-[2.5rem] md:text-[3.5rem]' : 'text-[2rem] md:text-[2.625rem]', 'text-arancio']}>About Boudoir</Titolo>
-		<div class="mt-10 space-y-6 text-base leading-[1.7] text-balance md:mt-12 md:text-[1.0625rem]">
+	<div class="mx-auto max-w-[56rem] px-5 py-20 text-center md:px-10 md:py-32">
+		<Titolo id="titolo-chi-siamo" class:list={[Titolo === 'h1' ? 'text-[2.5rem] md:text-[4rem]' : 'text-[2rem] md:text-[3rem]', 'text-arancio']}>About Boudoir</Titolo>
+		<div class="mx-auto mt-6 max-w-[45rem] space-y-6 text-[1.125rem] text-balance md:text-[1.3125rem]">
 			<p>Boudoir Archive è un progetto dedicato alla ricerca e alla selezione di moda d’archivio. Il nostro interesse per il passato nasce tanto dalla sua rilevanza stilistica quanto dalla costruzione degli abiti e da una qualità manifatturiera oggi difficilmente eguagliabile.</p>
 			<p>La nostra selezione riunisce creazioni esclusive, rarità e pezzi da collezione, senza limiti di epoca o stagione.</p>
 			<p>Con Boudoir abbiamo voluto recuperare una dimensione più intima della moda. Ci piace accompagnare la nostra clientela in ogni fase dell’acquisto, dalla ricerca di un capo particolare alla sua personalizzazione.</p>

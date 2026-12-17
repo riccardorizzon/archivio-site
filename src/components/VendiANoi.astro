@@ -12,16 +12,16 @@ const { livello: Titolo = 'h2' } = Astro.props;
 
 {/*
 	Reference principale del 17/12 (`reference /Boudoir Archive è alla continua ricerca…png`): foto 16:9, testi in carta a sinistra
-	(caratteri dalla tabella del 17/12: tutto in Manrope), testo in due paragrafi nella parte nera, pulsante a pillola in basso sopra le siepi. Spazi allineati alla colonna delle altre sezioni.
+	(caratteri dalle linee guida del 17/12: tutto in Syne), testo in due paragrafi nella parte nera, pulsante a pillola in basso sopra le siepi. Spazi allineati alla colonna delle altre sezioni.
 	Da xl (1280px) la foto fa da sfondo: a 1024px il secondo paragrafo finiva sulle cime illuminate delle siepi; la colonna si ferma al 40% della larghezza, la modella comincia al 51%.
 	Sotto: foto sopra (sui telefoni ritagliata 4:5 sulla modella) e testi sotto sul fondo inchiostro.
 */}
 <section id="vendi-a-noi" aria-labelledby="titolo-vendi-a-noi" class="relative overflow-hidden bg-inchiostro text-carta [container-type:inline-size] xl:flex xl:aspect-video xl:bg-black">
 	{/* Sui telefoni il ritaglio 4:5 della foto 3:2 la disegna larga 1,875 volte lo schermo: sizes lo dice, o il browser sceglie una versione troppo piccola. Il 69% verticale riproduce il taglio 16:9 della reference. */}
 	<Image src={foto} alt="" loading={Titolo === 'h1' ? 'eager' : 'lazy'} widths={[640, 960, 1280, 1920, 2560, 3000]} sizes="(min-width: 768px) 100vw, 188vw" class="aspect-[4/5] w-full object-cover object-[68%_50%] md:aspect-[3/2] md:object-center xl:absolute xl:inset-0 xl:aspect-auto xl:size-full xl:object-[50%_69%]" />
-	<div class="relative mx-auto flex w-full max-w-[90rem] flex-col px-5 pt-12 pb-16 md:px-10 md:pt-16 md:pb-20 xl:pt-[7cqw] xl:pb-[8.5cqw]">
-		<Titolo id="titolo-vendi-a-noi" class:list={['text-carta', Titolo === 'h1' ? 'text-[2.5rem] md:text-[3.5rem] xl:text-[clamp(2.5rem,3.9cqw,3.5rem)]' : 'text-[2rem] md:text-[2.625rem] xl:text-[clamp(2rem,2.9cqw,2.625rem)]']}>Dal tuo guardaroba al nostro archivio</Titolo>
-		<div class="mt-6 max-w-[34rem] space-y-5 text-[0.9375rem] leading-[1.65] xl:mt-[2.6cqw] xl:max-w-[min(40cqw,36rem)] xl:space-y-[1.8cqw]">
+	<div class="relative mx-auto flex w-full max-w-[90rem] flex-col px-5 py-20 md:px-10 md:py-32 xl:pt-[4.5cqw] xl:pb-[8.5cqw]">
+		<Titolo id="titolo-vendi-a-noi" class:list={['text-carta xl:max-w-[min(44cqw,40rem)]', Titolo === 'h1' ? 'text-[2.5rem] md:text-[4rem] xl:text-[clamp(2.5rem,4.4cqw,4rem)]' : 'text-[2rem] md:text-[3rem] xl:text-[clamp(2rem,3.3cqw,3rem)]']}>Dal tuo guardaroba al nostro archivio</Titolo>
+		<div class="mt-6 max-w-[34rem] space-y-5 text-[1.0625rem] md:text-[1.125rem] xl:max-w-[min(40cqw,36rem)] xl:space-y-[1.8cqw]">
 			<p>Boudoir Archive è alla continua ricerca di pezzi distintivi, creazioni d’archivio e capi che raccontano la storia della moda.</p>
 			<p>Offriamo un servizio di valutazione, selezione e autenticazione, valorizzando l’identità e la storia di ogni pezzo.</p>
 		</div>
@@ -33,7 +33,8 @@ const { livello: Titolo = 'h2' } = Astro.props;
 					target={linkWhatsapp && '_blank'}
 					rel={linkWhatsapp && 'noopener'}
 					data-vendi-pulsante
-					class="pulsante w-full max-w-[34rem] will-change-transform xl:w-[min(34cqw,30rem)]"
+					{/* Scritta bianca chiesta il 17/12: sull'arancio vale 2,7:1, sotto il minimo WCAG per 17 px (eccezione voluta). */}
+					class="pulsante text-white w-full max-w-[34rem] will-change-transform xl:w-[min(34cqw,30rem)]"
 					>Proponi i tuoi capi</a
 				>
 			</div>

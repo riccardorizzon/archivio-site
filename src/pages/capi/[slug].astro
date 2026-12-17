@@ -38,23 +38,23 @@ const campi: [string, string | number | undefined][] = [
 
 		<div>
 			<a href="/#nuovi-arrivi" class="etichetta text-grafite hover:text-inchiostro">← Nuovi arrivi</a>
-			<h1 lang="en" class="mt-6 text-[1.75rem] font-normal tracking-normal">{capo.nome}</h1>
+			<h1 lang="en" class="mt-6 text-[1.875rem] md:text-[2.75rem]">{capo.nome}</h1>
 
 			<dl class="mt-10 border-t border-filo">
 				{
 					campi.map(([etichetta, valore]) => (
-						<div class="grid grid-cols-[7.5rem_1fr] gap-4 border-b border-filo py-4 md:grid-cols-[10rem_1fr]">
+						<div class="grid grid-cols-[8.5rem_1fr] gap-4 border-b border-filo py-4 md:grid-cols-[11rem_1fr]">
 							<dt class="etichetta pt-1 text-grafite">{etichetta}</dt>
 							{/* Prezzo e segnaposto sono in italiano: una voce inglese leggerebbe «8.500 €» come 8,5. */}
-							<dd lang={etichetta === 'Prezzo' || valore === undefined ? undefined : 'en'} class:list={etichetta === 'Descrizione' ? 'text-[0.9375rem] leading-relaxed' : etichetta === 'Prezzo' ? 'font-mono text-sm tabular-nums' : 'font-mono text-[0.75rem] leading-relaxed uppercase tracking-[0.08em]'}>
+							<dd lang={etichetta === 'Prezzo' || valore === undefined ? undefined : 'en'} class:list={etichetta === 'Prezzo' ? 'text-[1.125rem] font-semibold tabular-nums md:text-[1.25rem]' : 'text-[1.0625rem] md:text-[1.125rem]'}>
 								{valore ?? <span class="segnaposto">Segnaposto · dal cartellino</span>}
 							</dd>
 						</div>
 					))
 				}
-				<div class="grid grid-cols-[7.5rem_1fr] gap-4 border-b border-filo py-4 md:grid-cols-[10rem_1fr]">
+				<div class="grid grid-cols-[8.5rem_1fr] gap-4 border-b border-filo py-4 md:grid-cols-[11rem_1fr]">
 					<dt class="etichetta pt-1 text-grafite">Stato</dt>
-					<dd class="font-mono text-[0.75rem] uppercase tracking-[0.08em]">{capo.stato === 'venduto' ? 'Venduto' : 'Disponibile'}</dd>
+					<dd class="text-[1.0625rem] md:text-[1.125rem]">{capo.stato === 'venduto' ? 'Venduto' : 'Disponibile'}</dd>
 				</div>
 			</dl>
 
@@ -66,7 +66,7 @@ const campi: [string, string | number | undefined][] = [
 							<button type="button" data-aggiungi={capo.slug} class="pulsante">
 								Aggiungi al carrello
 							</button>
-							<a href="/carrello" data-vai hidden class="mt-4 block w-fit sm:mt-0 sm:ml-6 sm:inline text-[0.8125rem] font-medium text-blu underline underline-offset-4">Vai al carrello</a>
+							<a href="/carrello" data-vai hidden class="mt-4 block w-fit sm:mt-0 sm:ml-6 sm:inline text-[1.0625rem] font-medium tracking-[0.01em] text-blu underline underline-offset-4">Vai al carrello</a>
 							<p data-annuncio role="status" class="sr-only" />
 							<p class="etichetta mt-6 text-grafite">Simulazione: nessun pagamento viene richiesto.</p>
 						</>

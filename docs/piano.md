@@ -1,6 +1,6 @@
 # Piano di lavoro — Boudoir Archive
 
-Stato: **P6 — Rifinitura**, iniziata il 17/12. La Fase 5 (Chi siamo, Between Us, footer, Vendi a noi sulla sua reference) è confermata il 17/12, con la tabella dei caratteri Manrope e IBM Plex Mono.
+Stato: **P6 — Rifinitura**, iniziata il 17/12. La Fase 5 (Chi siamo, Between Us, footer, Vendi a noi sulla sua reference) è confermata il 17/12, poi tipografia passata a Syne con le linee guida del 17/12.
 Fonte: due schizzi in `reference /`. La cartella ha uno spazio finale nel nome ed è esclusa da git.
 
 ## Decisioni prese (16/12/2026)
@@ -89,7 +89,7 @@ Le righe 1 e 2 valgono **solo se lo schizzo prevale** su `docs/design.md`, che o
 
 | Blocco | Scelta | Perché, e cosa scartiamo |
 |---|---|---|
-| Font | `@font-face` in `global.css` più `@theme` di Tailwind. I file woff2 latin di Manrope (variabile) e IBM Plex Mono 400 stanno in `public/fonts/` (licenza OFL), con preload nel layout | È il caricamento esplicito che chiede `design.md`. Niente CDN Google, quindi nessuna chiamata a terzi (GDPR). Se compare spostamento del layout, si passa all'API `fonts` di Astro 7, che è stabile e verificata nel pacchetto |
+| Font | `@font-face` in `global.css` più `@theme` di Tailwind. I file woff2 latin di Syne (variabile) e IBM Plex Mono 400 stanno in `public/fonts/` (licenza OFL), con preload nel layout | È il caricamento esplicito che chiede `design.md`. Niente CDN Google, quindi nessuna chiamata a terzi (GDPR). Se compare spostamento del layout, si passa all'API `fonts` di Astro 7, che è stabile e verificata nel pacchetto |
 | 1 · Tenda (se lo schizzo prevale) | Timeline GSAP su due pannelli fissi, circa 0,9 s. Parte solo alla prima visita della sessione: uno script inline in `<head>` controlla `sessionStorage`. Con movimento ridotto o senza JS la tenda non compare. Un CSS di riserva la toglie dopo 2,5 s | GSAP è già installato ed è gratuito anche per uso commerciale, plugin compresi ([gsap.com/pricing](https://gsap.com/pricing/)). reanimate serve solo se mi porti una registrazione di una tenda che ti piace |
 | 2 · Apertura (se lo schizzo prevale) | `<Image>` di Astro con `fetchpriority="high"`, logo SVG | Niente WebGL né shader: troppo pesanti per il Mac da 8 GB e lontani dal tono |
 | 3 · Header | Componente `.astro`, icone Lucide copiate come SVG (licenza ISC) | Nessun pacchetto di icone |
@@ -119,7 +119,7 @@ Installarne una porta codice di terzi nella tua configurazione di Claude, quindi
 | Skill | Licenza | Cosa installa | Verdetto |
 |---|---|---|---|
 | gsap-skills (greensock) | MIT | Solo markdown | **Sì, in P2**: basso rischio, guida chi scrive la tenda |
-| unslop (heydamir) | CC-BY-4.0 | SKILL.md + 3 script, Playwright | **Sì, in P6**: revisione di gusto sul sito finito |
+| unslop (heydamir) | CC-BY-4.0 | SKILL.md + 3 script, Playwright | **Sì, in P6**: revisione di gusto sul sito finito. Installata il 17/12 in `~/.claude/skills/unslop` (commit 896748a) e usata in modalità ritocco: applicato solo il ritmo verticale unico |
 | stop-slop (hardikpandya) | MIT | Solo markdown | **Sì, in P4–P5**: per i testi di Vendi a noi e About |
 | Impeccable (pbakaus) | Apache-2.0 | Skill + hook che scansiona da solo ogni file UI modificato | Alternativa a unslop, non tutte e due: si sovrappongono. L'hook automatico è invasivo |
 | taste-skill (Leonxlnx) | MIT | Molti asset JS, `install.sh`, Node 22+ e Chrome | Facoltativa: la direzione artistica arriva dai tuoi riferimenti |

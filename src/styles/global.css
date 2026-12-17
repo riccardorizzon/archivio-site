@@ -1,11 +1,11 @@
 @import "tailwindcss";
 @import "lenis/dist/lenis.css";
 
-/* Caratteri della reference del 17/12 (tabella in docs/design.md): Manrope per tutto il testo, IBM Plex Mono per polaroid, catalogazione e prezzi. */
+/* Linee guida tipografiche del 17/12 (docs/design.md): Syne per tutto il testo, IBM Plex Mono solo per la catalogazione sulle polaroid. Il logo (TAN Nightline) è un'immagine. */
 @font-face {
-	font-family: "Manrope";
-	src: url("/fonts/manrope-latin-wght-normal.woff2") format("woff2");
-	font-weight: 200 800;
+	font-family: "Syne";
+	src: url("/fonts/syne-latin-wght-normal.woff2") format("woff2");
+	font-weight: 400 800;
 	font-style: normal;
 	font-display: swap;
 }
@@ -19,7 +19,7 @@
 }
 
 @theme {
-	--font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+	--font-sans: "Syne", ui-sans-serif, system-ui, sans-serif;
 	--font-mono: "IBM Plex Mono", ui-monospace, monospace;
 	--color-carta: #f5f4ef;
 	--color-inchiostro: #1c1915;
@@ -35,6 +35,7 @@
 		background-color: var(--color-carta);
 		color: var(--color-inchiostro);
 		font-family: var(--font-sans);
+		line-height: 1.65;
 		-webkit-font-smoothing: antialiased;
 		text-rendering: optimizeLegibility;
 	}
@@ -42,9 +43,9 @@
 	h2,
 	h3 {
 		color: var(--color-blu);
-		font-weight: 300;
+		font-weight: 500;
 		letter-spacing: -0.02em;
-		line-height: 1.1;
+		line-height: 1.15;
 		text-wrap: balance;
 	}
 	:focus-visible {
@@ -61,11 +62,9 @@
 }
 
 @utility etichetta {
-	font-family: var(--font-mono);
-	font-size: 0.75rem;
-	text-transform: uppercase;
-	letter-spacing: 0.16em;
-	font-weight: 400;
+	font-size: 0.9375rem;
+	letter-spacing: 0.01em;
+	font-weight: 500;
 }
 
 /* Pulsante delle reference del 17/12: pillola arancio, scritta inchiostro (6,5:1; quella bianca darebbe 2,7:1). */
@@ -78,8 +77,9 @@
 	background-color: var(--color-arancio);
 	padding-inline: 2rem;
 	font-family: var(--font-sans);
-	font-size: 0.8125rem;
+	font-size: 1.0625rem;
 	font-weight: 500;
+	letter-spacing: 0.01em;
 	color: var(--color-inchiostro);
 	transition: background-color 150ms;
 	&:is(a[href], button:enabled):hover {

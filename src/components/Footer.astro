@@ -32,10 +32,10 @@ const legali = ['Termini e condizioni', 'Privacy Policy', 'Cookie Policy', 'Pref
 				class="aspect-[4/5] h-full w-full object-cover object-[50%_20%] md:aspect-auto md:min-h-[32rem] will-change-transform"
 			/>
 		</div>
-		<div data-newsletter-copy class="flex flex-col justify-center px-5 py-16 will-change-transform md:px-10 md:py-20 lg:px-16 lg:py-28">
+		<div data-newsletter-copy class="flex flex-col justify-center px-5 py-20 will-change-transform md:px-10 md:py-32 lg:px-16">
 			{/* Testi da `reference /reference SOLO TESTO newsletter.png` (17/12). */}
-			<h2 id="titolo-newsletter" lang="en" class="text-[2rem] md:text-[2.625rem]">The Boudoir Circle</h2>
-			<p class="mt-5 max-w-md text-[0.9375rem] leading-relaxed text-inchiostro">Scopri in anteprima le nuove acquisizioni di Boudoir, accedi a offerte riservate e ricevi inviti esclusivi ai nostri eventi.</p>
+			<h2 id="titolo-newsletter" lang="en" class="text-[2rem] md:text-[3rem]">The Boudoir Circle</h2>
+			<p class="mt-6 max-w-md text-[1.125rem] text-inchiostro md:text-[1.1875rem]">Scopri in anteprima le nuove acquisizioni di Boudoir, accedi a offerte riservate e ricevi inviti esclusivi ai nostri eventi.</p>
 			{/* Servizio da scegliere: finché manca, il modulo non invia nulla e nessun indirizzo esce dal browser. */}
 			<form class="mt-10 w-full max-w-md" onsubmit="return false">
 				<label class="block border-b border-inchiostro">
@@ -45,11 +45,11 @@ const legali = ['Termini e condizioni', 'Privacy Policy', 'Cookie Policy', 'Pref
 						name="email"
 						autocomplete="email"
 						placeholder="Indirizzo e-mail"
-						class="w-full bg-transparent py-3 text-[0.9375rem] outline-offset-4 placeholder:text-grafite"
+						class="w-full bg-transparent py-3 text-[1.125rem] outline-offset-4 placeholder:text-grafite"
 					/>
 				</label>
 				<label class="mt-6 flex items-end gap-3 border-b border-inchiostro">
-					<span class="etichetta shrink-0 pb-3 text-inchiostro" aria-hidden="true">+39</span>
+					<span class="shrink-0 py-3 text-[1.125rem] text-inchiostro" aria-hidden="true">+39</span>
 					<span class="sr-only">Numero di telefono</span>
 					<input
 						type="tel"
@@ -57,15 +57,15 @@ const legali = ['Termini e condizioni', 'Privacy Policy', 'Cookie Policy', 'Pref
 						autocomplete="tel-national"
 						inputmode="tel"
 						placeholder="Numero di telefono"
-						class="w-full bg-transparent py-3 text-[0.9375rem] outline-offset-4 placeholder:text-grafite"
+						class="w-full bg-transparent py-3 text-[1.125rem] outline-offset-4 placeholder:text-grafite"
 					/>
 				</label>
-				<p class="mt-3 text-sm text-grafite">Lascia uno o entrambi i tuoi recapiti.</p>
-				<label class="mt-8 flex items-start gap-3 text-sm leading-snug text-inchiostro">
+				<p class="mt-3 text-base text-grafite">Lascia uno o entrambi i tuoi recapiti.</p>
+				<label class="mt-8 flex items-start gap-3 text-base text-inchiostro">
 					<input type="checkbox" name="consenso" class="mt-1 size-4 shrink-0 accent-blu" />
 					<span>Acconsento a ricevere comunicazioni promozionali secondo quanto previsto dalla Privacy Policy.</span>
 				</label>
-				<button type="submit" disabled lang="en" class="mt-8 flex w-full items-center justify-center bg-blu py-4 text-[0.8125rem] font-medium text-carta disabled:opacity-40">Join the Circle</button>
+				<button type="submit" disabled lang="en" class="mt-8 flex w-full items-center justify-center bg-blu py-4 text-[1.0625rem] font-medium tracking-[0.01em] text-carta disabled:opacity-40">Join the Circle</button>
 				<p class="segnaposto mt-5">Segnaposto · servizio newsletter</p>
 			</form>
 		</div>
@@ -84,8 +84,8 @@ const legali = ['Termini e condizioni', 'Privacy Policy', 'Cookie Policy', 'Pref
 			{
 				colonne.map((colonna) => (
 					<nav aria-labelledby={`footer-${colonna.titolo}`}>
-						<p id={`footer-${colonna.titolo}`} class="text-[0.8125rem] tracking-[0.12em] uppercase">{colonna.titolo}</p>
-						<ul class="mt-3 space-y-2 text-[0.8125rem]">
+						<p id={`footer-${colonna.titolo}`} class="text-base font-medium">{colonna.titolo}</p>
+						<ul class="mt-3 space-y-2 text-base">
 							{colonna.voci.map((voce) => (
 								<li>{voce.href ? <a href={voce.href} class="hover:underline hover:underline-offset-4">{voce.testo}</a> : <span>{voce.testo}</span>}</li>
 							))}
@@ -95,7 +95,7 @@ const legali = ['Termini e condizioni', 'Privacy Policy', 'Cookie Policy', 'Pref
 			}
 		</div>
 
-		<div class="mt-8 space-y-1.5 border-t border-carta/25 pt-5 text-[0.8125rem] leading-relaxed">
+		<div class="mt-8 space-y-1.5 border-t border-carta/25 pt-5 text-base leading-relaxed">
 			<p>© {new Date().getFullYear()} Boudoir Archive</p>
 			<p>{legali.join(' · ')}</p>
 			<p>Italia · EUR € · Italiano</p>
