@@ -17,7 +17,7 @@ Fonte: due schizzi in `reference /`. La cartella ha uno spazio finale nel nome e
 | Vendi a noi, Chi siamo | Sia sezioni della home sia pagine proprie (17/12) |
 | Lingua | Italiano. Menu: Home, Abbigliamento, Designer, Vendi a noi, Chi siamo |
 | Nome | Boudoir Archive, anche per pacchetto, favicon e titolo (17/12). Astro resta il nome del motore e dei comandi (`astro dev`). La cartella locale e la repository GitHub mantengono il nome attuale finché non decidi |
-| Apertura | Header dopo la foto. Logo a due colori: su desktop a sinistra, sul muro; su mobile centrato al 59% dell'altezza, sopra le ginocchia, come nel riquadro di riferimento che hai mandato (17/12) |
+| Apertura | Header dopo la foto. Logo a due colori: su desktop a sinistra, sul muro; su mobile al 59% dell'altezza, sopra le ginocchia, come nel riquadro di riferimento che hai mandato, largo il 72% dello schermo e tutto dentro la parte scura della foto; col telefono in orizzontale come su desktop (17/12) |
 | Titoli | h1–h3 in blu (17/12) |
 | Header mobile | Lente a sinistra accanto al menu, così il logo resta leggibile (default tenuto il 17/12) |
 | Materiali | In `reference /` (esclusa da git): logo PNG, foto d'apertura, foto per Chi siamo, tre screenshot del profilo Instagram. Entrano in `src/assets/` solo puliti (vedi `docs/design.md`, Foto). Il 17/12 sono arrivate tre foto di capi e le didascalie (`reference /immagini capi/`). Mancano: SVG del logo, nomi dei caratteri del marchio, foto del quarto capo. Il numero WhatsApp arriva in P4 |
@@ -68,7 +68,7 @@ Restano visibili in pagina come `[SEGNAPOSTO: …]` finché non arrivano i conte
 - Foto del quarto capo (Gucci by Tom Ford, Fall / Winter 1997, Mary Jane pumps) e i campi del cartellino di Gucci e Chloé. Le tre foto arrivate sono del negozio (confermato il 17/12); per Alaïa serve il file originale al posto del ritaglio
 - Messaggio WhatsApp precompilato (il numero arriva in P4)
 - Cerca e area personale: comportamento nella simulazione
-- Testi di "Vendi a noi" e "About us", foto del team
+- Testo di "Vendi a noi": prima bozza in `docs/testi.md` (17/12). Testi di "About us", foto del team
 - Sottocategorie di Clothing, elenco Designers
 - Servizio newsletter e testo del consenso privacy
 - Contenuto delle 4 colonne del footer
