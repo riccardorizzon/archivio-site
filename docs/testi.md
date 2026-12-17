@@ -4,11 +4,13 @@ Testi forniti dal negozio, da usare quando arriva la fase della sezione. Si ripo
 
 ## Vendi a noi (17/12/2026) — Fase 4, in pagina
 
+Reference principale (17/12): `reference /Boudoir Archive è alla continua ricerca…png`. Testo in due paragrafi, il secondo comincia da «Offriamo».
+
 **Titolo:** Dal tuo guardaroba al nostro archivio
 
 **Testo:** Boudoir Archive è alla continua ricerca di pezzi distintivi, creazioni d’archivio e capi che raccontano la storia della moda. Offriamo un servizio di valutazione, selezione e autenticazione, valorizzando l’identità e la storia di ogni pezzo.
 
-**Pulsante:** Proponi i tuoi pezzi (confermato dal riferimento di impaginazione del 17/12). Prende il posto di «scrivi qui» dello schizzo e apre WhatsApp; il numero è ancora un segnaposto (`src/data/contatti.ts`).
+**Pulsante:** Proponi i tuoi capi (dalla reference principale del 17/12; prima era «Proponi i tuoi pezzi»). Prende il posto di «scrivi qui» dello schizzo e apre WhatsApp; il numero è ancora un segnaposto (`src/data/contatti.ts`).
 
 **Impaginazione** (riferimento del 17/12: `reference /reference testo sull'immaginedella sezione vendi a noi.heic`):
 - Foto a tutta larghezza come sfondo: modella in abito bianco tra le siepi, a destra del centro. Il lato sinistro è scuro.
@@ -16,7 +18,9 @@ Testi forniti dal negozio, da usare quando arriva la fase della sezione. Si ripo
 - Testo bianco a sinistra, in una colonna stretta (circa il 40% della larghezza), sopra la parte scura. Non copre la modella.
 - Sotto il testo, a sinistra, il pulsante vermiglio con la scritta chiara.
 
-## Chi siamo (prima bozza, 17/12/2026) — Fase 5
+## Chi siamo (17/12/2026) — Fase 5, in pagina
+
+Reference: `reference /reference about us.png`.
 
 **Titolo:** About Boudoir. Nel menu la voce resta «Chi siamo»: se usare anche lì il titolo inglese si decide in P5.
 
@@ -29,3 +33,22 @@ La nostra selezione riunisce creazioni esclusive, rarità e pezzi da collezione,
 Con Boudoir abbiamo voluto recuperare una dimensione più intima della moda. Ci piace accompagnare la nostra clientela in ogni fase dell’acquisto, dalla ricerca di un capo particolare alla sua personalizzazione.
 
 Attraverso un servizio sartoriale dedicato offriamo la possibilità di adattare ogni creazione alla propria fisicità, ritrovando il piacere di indossare qualcosa che sembri fatto appositamente per sé.
+
+## Between Us e footer (17/12/2026) — Fase 5, in pagina
+
+Proposta del negozio, riportata parola per parola.
+
+**Newsletter**, sopra il footer e separata dalle colonne:
+- Titolo: Between Us.
+- Testo: Nuove acquisizioni, anteprime e inviti privati.
+- Campo: Indirizzo e-mail
+
+**Logotipo:** B O U D O I R, sotto A R C H I V E.
+
+**Colonne** (nomi italiani; per la versione inglese: Boudoir, Personal Services, Client Care, Follow Us):
+- Boudoir: Chi siamo, L'archivio, Vendi con noi, Contatti
+- Servizi: Ricerca su richiesta, Servizio sartoriale, Autenticazione. Gift Card e Private appointment sono possibili estensioni: entrano solo se disponibili al lancio
+- Assistenza: Cerca, Spedizioni, Resi e rimborsi, Pagamenti, FAQ
+- Seguici: Instagram, TikTok, Newsletter
+
+**Fondo:** © 2026 Boudoir Archive · Termini e condizioni · Privacy Policy · Cookie Policy · Preferenze cookie · Note legali · Italia · EUR € · Italiano. Mancano i dati societari e la partita IVA.

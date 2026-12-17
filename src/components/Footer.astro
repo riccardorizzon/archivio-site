@@ -1,6 +1,68 @@
+---
+// Contenuti del 17/12, scritti dal negozio. Una voce senza href non ha ancora la sua pagina: resta testo, non link, ed è elencata nel segnaposto in fondo.
+// Gift Card e Private appointment sono possibili estensioni, non servizi confermati: si aggiungono quando sono disponibili.
+const colonne: { titolo: string; voci: { testo: string; href?: string }[] }[] = [
+	{ titolo: 'Boudoir', voci: [{ testo: 'Chi siamo', href: '/chi-siamo' }, { testo: 'L’archivio', href: '/abbigliamento' }, { testo: 'Vendi con noi', href: '/vendi-a-noi' }, { testo: 'Contatti' }] },
+	{ titolo: 'Servizi', voci: [{ testo: 'Ricerca su richiesta' }, { testo: 'Servizio sartoriale' }, { testo: 'Autenticazione' }] },
+	{ titolo: 'Assistenza', voci: [{ testo: 'Cerca', href: '/cerca' }, { testo: 'Spedizioni' }, { testo: 'Resi e rimborsi' }, { testo: 'Pagamenti' }, { testo: 'FAQ' }] },
+	{ titolo: 'Seguici', voci: [{ testo: 'Instagram', href: 'https://www.instagram.com/boudoir_archive/' } /* profilo visto negli screenshot del negozio */, { testo: 'TikTok' }, { testo: 'Newsletter', href: '#newsletter' }] },
+];
+const legali = ['Termini e condizioni', 'Privacy Policy', 'Cookie Policy', 'Preferenze cookie', 'Note legali'];
+const mancanti = [...colonne.flatMap((c) => c.voci.filter((v) => !v.href).map((v) => v.testo)), ...legali];
+---
+
+<!-- Between Us: la newsletter sta sopra il footer, separata dalle colonne (proposta del negozio del 17/12). -->
+<section id="newsletter" aria-labelledby="titolo-newsletter" class="border-t border-filo">
+	<div class="mx-auto grid max-w-[90rem] gap-10 px-5 py-20 md:px-10 md:py-28 lg:grid-cols-2 lg:items-end">
+		<div>
+			<h2 id="titolo-newsletter" lang="en" class="text-5xl md:text-6xl">Between Us.</h2>
+			<p class="mt-5 text-lg text-grafite">Nuove acquisizioni, anteprime e inviti privati.</p>
+		</div>
+		{/* Servizio da scegliere: finché manca, il modulo non invia nulla e nessun indirizzo esce dal browser. */}
+		<form class="w-full" onsubmit="return false">
+			<div class="flex items-end gap-4 border-b border-inchiostro">
+				<label class="flex-1">
+					<span class="etichetta block text-grafite">Indirizzo e-mail</span>
+					<input type="email" name="email" required autocomplete="email" class="mt-2 w-full bg-transparent py-3 font-mono text-lg outline-offset-4 placeholder:text-grafite" />
+				</label>
+				<button type="submit" disabled aria-label="Iscriviti" class="flex size-12 items-center justify-center enabled:hover:text-vermiglio disabled:opacity-30">
+					<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+				</button>
+			</div>
+			<p class="segnaposto mt-5">Segnaposto · servizio newsletter e testo del consenso privacy</p>
+		</form>
+	</div>
+</section>
+
 <footer class="border-t border-filo">
-	<div class="mx-auto max-w-[90rem] px-5 py-10 md:px-10">
-		<p class="segnaposto">Segnaposto · Rimani in contatto e footer a 4 colonne — Fase 5</p>
-		<p class="etichetta mt-6 text-grafite">© {new Date().getFullYear()} Boudoir Archive</p>
+	<div class="mx-auto max-w-[90rem] px-5 py-16 md:px-10 md:py-20">
+		{/* Lettere spaziate con il CSS: il lettore di schermo legge «Boudoir Archive» normalmente. */}
+		<p class="leading-none">
+			<span class="block text-3xl tracking-[0.5em] uppercase md:text-4xl">Boudoir</span>
+			<span class="etichetta mt-3 block tracking-[0.6em]">Archive</span>
+		</p>
+
+		<div class="mt-14 grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-4">
+			{
+				colonne.map((colonna) => (
+					<nav aria-labelledby={`footer-${colonna.titolo}`}>
+						<p id={`footer-${colonna.titolo}`} class="etichetta font-bold">{colonna.titolo}</p>
+						<ul class="mt-5 space-y-3 text-[0.9375rem]">
+							{colonna.voci.map((voce) => (
+								<li>{voce.href ? <a href={voce.href} class="hover:text-blu hover:underline hover:underline-offset-4">{voce.testo}</a> : <span class="text-grafite">{voce.testo}</span>}</li>
+							))}
+						</ul>
+					</nav>
+				))
+			}
+		</div>
+
+		<div class="mt-16 space-y-3 border-t border-filo pt-8 font-mono text-[0.75rem] leading-relaxed text-grafite">
+			<p>© {new Date().getFullYear()} Boudoir Archive</p>
+			<p>{legali.join(' · ')}</p>
+			<p>Italia · EUR € · Italiano</p>
+			<p class="segnaposto">Segnaposto · dati societari e partita IVA</p>
+			<p class="segnaposto">Segnaposto · voci ancora senza pagina o indirizzo: {mancanti.join(', ')}</p>
+		</div>
 	</div>
 </footer>

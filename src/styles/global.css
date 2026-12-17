@@ -24,6 +24,7 @@
 	--color-inchiostro: #1c1915;
 	--color-grafite: #5c564c;
 	--color-vermiglio: #e44c2a;
+	--color-arancio: #ff751f;
 	--color-blu: #2e5bff;
 	--color-filo: #dcd9d0;
 }
@@ -63,6 +64,27 @@
 	text-transform: uppercase;
 	letter-spacing: 0.2em;
 	font-weight: 500;
+}
+
+/* Pulsante delle reference del 17/12: pillola arancio, scritta inchiostro (6,5:1; quella bianca darebbe 2,7:1). */
+@utility pulsante {
+	display: inline-flex;
+	min-height: 3.5rem;
+	align-items: center;
+	justify-content: center;
+	border-radius: 9999px;
+	background-color: var(--color-arancio);
+	padding-inline: 2rem;
+	font-family: var(--font-mono);
+	font-size: 1.125rem;
+	color: var(--color-inchiostro);
+	transition: background-color 150ms;
+	&:is(a[href], button:enabled):hover {
+		background-color: var(--color-vermiglio);
+	}
+	&:disabled {
+		background-color: var(--color-filo);
+	}
 }
 
 @utility segnaposto {

@@ -10,20 +10,24 @@ interface Props {
 const { livello: Titolo = 'h2' } = Astro.props;
 ---
 
-{/* Impaginazione dal riferimento del 17/12 (docs/testi.md). Da lg (1024px) in su la foto fa da sfondo in 3:2 e i testi stanno nella parte scura a sinistra: il titolo su una riga in alto, il testo sul fogliame nero, dove resta leggibile (più in basso le cime delle siepi sono illuminate). La colonna si ferma al 38% della larghezza, la modella comincia al 51%. Sotto i 1024px (telefoni e tablet: a 768px il testo finiva sulle siepi illuminate) la foto sta sopra (sui telefoni ritagliata 4:5 sulla modella) e i testi sotto sul fondo inchiostro. */}
-<section id="vendi-a-noi" aria-labelledby="titolo-vendi-a-noi" class="relative overflow-hidden bg-inchiostro text-carta [container-type:inline-size] lg:flex lg:aspect-[3/2] lg:bg-black">
-	{/* Sui telefoni il ritaglio 4:5 della foto 3:2 la disegna larga 1,875 volte lo schermo: sizes lo dice, o il browser sceglie una versione troppo piccola. */}
-	<Image src={foto} alt="" loading={Titolo === 'h1' ? 'eager' : 'lazy'} widths={[640, 960, 1280, 1920, 2560, 3000]} sizes="(min-width: 768px) 100vw, 188vw" class="aspect-[4/5] w-full object-cover object-[68%_50%] md:aspect-[3/2] md:object-center lg:absolute lg:inset-0 lg:aspect-auto lg:size-full lg:object-center" />
-	<div class="relative mx-auto w-full max-w-[90rem] px-5 pt-12 pb-16 md:px-10 md:pt-16 md:pb-20 lg:pt-[6cqw] lg:pb-[8cqw]">
-		{Titolo === 'h2' && <p class="etichetta mb-4 text-carta/70">02</p>}
-		<Titolo id="titolo-vendi-a-noi" class="text-4xl leading-tight text-carta md:text-5xl lg:text-[min(5.3cqw,5rem)] lg:leading-none lg:whitespace-nowrap">Dal tuo guardaroba al nostro archivio</Titolo>
-		<p class="mt-6 max-w-[34rem] text-lg leading-relaxed text-pretty lg:mt-[6cqw] lg:max-w-[min(38cqw,34rem)] lg:text-[clamp(1.0625rem,1.5cqw,1.375rem)]">
-			Boudoir Archive è alla continua ricerca di pezzi distintivi, creazioni d’archivio e capi che raccontano la storia della moda. Offriamo un servizio di valutazione, selezione e autenticazione, valorizzando l’identità e la storia di ogni pezzo.
-		</p>
-		{/* Carta su vermiglio vale 3,55:1: la scritta resta grande e in grassetto (20px, 700), cioè testo grande per le WCAG. */}
-		<a href={linkWhatsapp} target={linkWhatsapp && '_blank'} rel={linkWhatsapp && 'noopener'} data-segnaposto={linkWhatsapp ? undefined : ''} class="mt-10 inline-flex min-h-14 items-center bg-vermiglio px-7 font-mono text-xl font-bold tracking-wide text-carta transition-colors duration-150 [&[href]]:hover:bg-carta [&[href]]:hover:text-vermiglio lg:mt-[3cqw]">
-			Proponi i tuoi pezzi
-		</a>
-		{!linkWhatsapp && <p class="segnaposto mt-5 block w-fit text-carta!">Segnaposto · numero WhatsApp del negozio</p>}
+{/*
+	Reference principale del 17/12 (`reference /Boudoir Archive è alla continua ricerca…png`): foto 16:9, tutto in Roboto Mono bianco a sinistra,
+	titolo in grassetto, testo in due paragrafi nella parte nera, pulsante a pillola in basso sopra le siepi. Spazi allineati alla colonna delle altre sezioni.
+	Da xl (1280px) la foto fa da sfondo: a 1024px il secondo paragrafo finiva sulle cime illuminate delle siepi; la colonna si ferma al 40% della larghezza, la modella comincia al 51%.
+	Sotto: foto sopra (sui telefoni ritagliata 4:5 sulla modella) e testi sotto sul fondo inchiostro.
+*/}
+<section id="vendi-a-noi" aria-labelledby="titolo-vendi-a-noi" class="relative overflow-hidden bg-inchiostro font-mono text-carta [container-type:inline-size] xl:flex xl:aspect-video xl:bg-black">
+	{/* Sui telefoni il ritaglio 4:5 della foto 3:2 la disegna larga 1,875 volte lo schermo: sizes lo dice, o il browser sceglie una versione troppo piccola. Il 69% verticale riproduce il taglio 16:9 della reference. */}
+	<Image src={foto} alt="" loading={Titolo === 'h1' ? 'eager' : 'lazy'} widths={[640, 960, 1280, 1920, 2560, 3000]} sizes="(min-width: 768px) 100vw, 188vw" class="aspect-[4/5] w-full object-cover object-[68%_50%] md:aspect-[3/2] md:object-center xl:absolute xl:inset-0 xl:aspect-auto xl:size-full xl:object-[50%_69%]" />
+	<div class="relative mx-auto flex w-full max-w-[90rem] flex-col px-5 pt-12 pb-16 md:px-10 md:pt-16 md:pb-20 xl:pt-[7cqw] xl:pb-[8.5cqw]">
+		<Titolo id="titolo-vendi-a-noi" class="font-mono text-2xl leading-snug font-bold text-carta xl:text-[clamp(1.5rem,2.1cqw,2.25rem)]">Dal tuo guardaroba al nostro archivio</Titolo>
+		<div class="mt-6 max-w-[34rem] space-y-5 text-[0.9375rem] leading-[1.65] xl:mt-[2.6cqw] xl:max-w-[min(40cqw,36rem)] xl:space-y-[1.8cqw] xl:text-[clamp(0.9375rem,1.25cqw,1.1875rem)]">
+			<p>Boudoir Archive è alla continua ricerca di pezzi distintivi, creazioni d’archivio e capi che raccontano la storia della moda.</p>
+			<p>Offriamo un servizio di valutazione, selezione e autenticazione, valorizzando l’identità e la storia di ogni pezzo.</p>
+		</div>
+		<div class="mt-10 xl:mt-auto xl:pt-10">
+			<a href={linkWhatsapp} target={linkWhatsapp && '_blank'} rel={linkWhatsapp && 'noopener'} data-segnaposto={linkWhatsapp ? undefined : ''} class="pulsante w-full max-w-[34rem] xl:w-[min(34cqw,30rem)]">Proponi i tuoi capi</a>
+			{!linkWhatsapp && <p class="segnaposto mt-5 block w-fit text-carta!">Segnaposto · numero WhatsApp del negozio</p>}
+		</div>
 	</div>
 </section>

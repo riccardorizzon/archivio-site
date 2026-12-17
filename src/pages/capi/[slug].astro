@@ -62,8 +62,8 @@ const campi: [string, string | number | undefined][] = [
 				{
 					acquistabile(capo) ? (
 						<>
-							{/* Stesso pulsante di Vendi a noi: carta su vermiglio regge solo in grande e in grassetto. */}
-							<button type="button" data-aggiungi={capo.slug} class="inline-flex min-h-14 items-center bg-vermiglio px-7 font-mono text-xl font-bold tracking-wide text-carta transition-colors duration-150 enabled:hover:bg-inchiostro disabled:bg-inchiostro">
+							{/* Stesso pulsante di Vendi a noi (utility `pulsante` in global.css). */}
+							<button type="button" data-aggiungi={capo.slug} class="pulsante">
 								Aggiungi al carrello
 							</button>
 							<a href="/carrello" data-vai hidden class="mt-4 block w-fit sm:mt-0 sm:ml-6 sm:inline font-mono text-sm tracking-wide text-blu underline underline-offset-4">Vai al carrello</a>
