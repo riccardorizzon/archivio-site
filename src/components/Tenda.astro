@@ -1,0 +1,57 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/brand/logo-completo-carta.png';
+---
+
+<div id="tenda" aria-hidden="true" class="pointer-events-auto fixed inset-0 z-[60] hidden">
+	<div data-pannello class="absolute inset-0 bg-vermiglio"></div>
+	<Image
+		src={logo}
+		alt=""
+		widths={[480, 720, 960]}
+		sizes="min(32rem, 72vw)"
+		loading="eager"
+		class="absolute top-1/2 left-1/2 h-auto w-[min(32rem,72vw)] -translate-x-1/2 -translate-y-1/2"
+		data-tenda-logo
+	/>
+</div>
+
+<style is:global>
+	/* Riserva: se lo script non parte, la tenda sparisce comunque dopo 2,5 s e non nasconde mai la pagina. */
+	html.tenda #tenda {
+		display: block;
+		animation: tenda-riserva 0s linear 2.5s forwards;
+	}
+	@keyframes tenda-riserva {
+		to {
+			visibility: hidden;
+		}
+	}
+</style>
+
+<script>
+	import { gsap } from 'gsap';
+	import { lenis } from '../scripts/scroll';
+
+	const tenda = document.getElementById('tenda');
+	const html = document.documentElement;
+
+	if (tenda && html.classList.contains('tenda')) {
+		lenis?.stop();
+		const foto = document.querySelector<HTMLImageElement>('#apertura img');
+		// Aspetta la foto d'apertura, ma al massimo 0,5 s.
+		if (foto) await Promise.race([foto.decode().catch(() => {}), new Promise((r) => setTimeout(r, 500))]);
+
+		gsap
+			.timeline({
+				onComplete() {
+					tenda.remove();
+					html.classList.remove('tenda');
+					lenis?.start();
+				},
+			})
+			.to('[data-tenda-logo]', { autoAlpha: 0, duration: 0.2 }, 0.15)
+			// La tenda sale: si apre dal basso verso l'alto (deciso il 17/12).
+			.to('[data-pannello]', { yPercent: -100, duration: 0.6, ease: 'power3.inOut' }, 0.3);
+	}
+</script>

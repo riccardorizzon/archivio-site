@@ -72,6 +72,10 @@ I colori vengono dal logo, campionati sui pixel. Il marchio ha due colori, rosso
 
 - Breve e leggibile. Niente loop, niente parallasse, niente testo che si scrive da solo.
 - Tenda: alla prima visita della sessione, al massimo circa 1 s. Non deve mai nascondere la pagina se il JavaScript fallisce.
+  - Deciso il 17/12: un pannello vermiglio che copre lo schermo, con al centro il logo completo color carta (`logo-completo-carta.png`). Il logo svanisce in 0,2 s, poi la tenda sale e si apre dal basso verso l'alto in 0,6 s.
+  - L'apertura aspetta che la foto d'apertura sia pronta, ma per non più di 0,5 s.
+  - Compare su qualunque pagina sia la prima della sessione. La sessione è per scheda del browser: una scheda nuova la rivede.
+  - Durante la tenda lo scroll è fermo, solo se il JavaScript gira.
 - Sezioni: un ingresso breve con GSAP, una volta sola.
 - Menu a tendina: transizione CSS.
 - Lenis sullo scroll della pagina, durata corta.

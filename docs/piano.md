@@ -1,11 +1,6 @@
 # Piano di lavoro — Boudoir Archive
 
-Stato: **Fase 3a — Nuovi arrivi**. Riga di polaroid con i tre capi arrivati e un segnaposto, in attesa della tua revisione. Ordine cambiato il 17/12: prima i capi, poi la tenda (resto di P2).
-
-Da confermare con gli screenshot di questo giro:
-1. Riga Nuovi arrivi: polaroid, didascalie, frecce solo dove la riga trabocca.
-2. Colori e caratteri in `docs/design.md`: restano proposte finché non arrivano i nomi dei caratteri del marchio.
-3. Tagline blu sotto il logo d'apertura: su mobile si legge poco sul pavimento scuro; proposta di toglierla sotto i 768 px.
+Stato: **Fase 2b — tenda di caricamento**, fatta: tenda vermiglio con il logo color carta, che sale e si apre dal basso verso l'alto in circa 0,9 s, alla prima pagina della sessione. Prossima fase: P3b, cioè scheda del capo e carrello finto.
 Fonte: due schizzi in `reference /`. La cartella ha uno spazio finale nel nome ed è esclusa da git.
 
 ## Decisioni prese (16/12/2026)
@@ -19,6 +14,7 @@ Fonte: due schizzi in `reference /`. La cartella ha uno spazio finale nel nome e
 | Nome | Boudoir Archive, anche per pacchetto, favicon e titolo (17/12). Astro resta il nome del motore e dei comandi (`astro dev`). La cartella locale e la repository GitHub mantengono il nome attuale finché non decidi |
 | Apertura | Header dopo la foto. Logo a due colori: su desktop a sinistra, sul muro; su mobile al 59% dell'altezza, sopra le ginocchia, come nel riquadro di riferimento che hai mandato, largo il 72% dello schermo e tutto dentro la parte scura della foto; col telefono in orizzontale come su desktop (17/12) |
 | Titoli | h1–h3 in blu (17/12) |
+| Tenda | Vermiglio, logo color carta, si apre dal basso verso l'alto (17/12) |
 | Header mobile | Lente a sinistra accanto al menu, così il logo resta leggibile (default tenuto il 17/12) |
 | Materiali | In `reference /` (esclusa da git): logo PNG, foto d'apertura, foto per Chi siamo, tre screenshot del profilo Instagram. Entrano in `src/assets/` solo puliti (vedi `docs/design.md`, Foto). Il 17/12 sono arrivate tre foto di capi e le didascalie (`reference /immagini capi/`). Mancano: SVG del logo, nomi dei caratteri del marchio, foto del quarto capo. Il numero WhatsApp arriva in P4 |
 
@@ -26,7 +22,7 @@ Fonte: due schizzi in `reference /`. La cartella ha uno spazio finale nel nome e
 
 | # | Blocco | Cosa dice lo schizzo | Strumento previsto | Da decidere |
 |---|---|---|---|---|
-| 1 | Caricamento | "Pagina di caricamento con effetto tenda" | Timeline GSAP, una volta per sessione, saltata con `prefers-reduced-motion` | Durata, colore della tenda, logo sulla tenda o no |
+| 1 | Caricamento | "Pagina di caricamento con effetto tenda" | Timeline GSAP, una volta per sessione, saltata con `prefers-reduced-motion` (fatta il 17/12, `src/components/Tenda.astro`) | Decisa il 17/12: vedi `design.md`, Movimento |
 | 2 | Apertura | "Immagine come sfondo, logo centrale" | `<Image>` di Astro e logo SVG | Foto, file del logo |
 | 3 | Header + Nuovi arrivi | Menu a sinistra, logo al centro, a destra cerca, area personale e carrello. Riga di 4 capi con freccia › | Header in `.astro`; riga in CSS scroll-snap | Cosa fanno le tre icone; dati dei capi |
 | 4 | Vendi a noi | Per intercettare chi vuole vendere. Perché vendere a voi: autenticazione e valutazione. Bottone "scrivi qui" che apre WhatsApp | Link `wa.me` | Numero, messaggio precompilato, sezione o pagina dedicata |
@@ -68,7 +64,8 @@ Restano visibili in pagina come `[SEGNAPOSTO: …]` finché non arrivano i conte
 - Foto del quarto capo (Gucci by Tom Ford, Fall / Winter 1997, Mary Jane pumps) e i campi del cartellino di Gucci e Chloé. Le tre foto arrivate sono del negozio (confermato il 17/12); per Alaïa serve il file originale al posto del ritaglio
 - Messaggio WhatsApp precompilato (il numero arriva in P4)
 - Cerca e area personale: comportamento nella simulazione
-- Testo di "Vendi a noi": prima bozza in `docs/testi.md` (17/12). Testi di "About us", foto del team
+- Testo di "Vendi a noi": prima bozza in `docs/testi.md` (17/12). Testo di "Chi siamo": prima bozza in `docs/testi.md` (17/12). Foto del team
+- Foto di sfondo di "Vendi a noi": serve il file originale senza le scritte a mano (il riferimento ha l'impaginazione disegnata sopra)
 - Sottocategorie di Clothing, elenco Designers
 - Servizio newsletter e testo del consenso privacy
 - Contenuto delle 4 colonne del footer
@@ -151,3 +148,7 @@ Nelle repository lette non ci sono installer `curl | bash` né codice offuscato.
 - P2: con l'arrivo di ScrollTrigger, `src/scripts/scroll.ts` passa da `autoRaf: true` a Lenis guidato da `gsap.ticker` (snippet ufficiale: `lenis.on('scroll', ScrollTrigger.update)`, `gsap.ticker.add(t => lenis.raf(t * 1000))`, `gsap.ticker.lagSmoothing(0)`). Altrimenti girano due cicli di frame.
 - P3: swipe orizzontale sulla riga Nuovi arrivi verificato il 17/12 con gesti reali (orizzontale, diagonale, verticale): `data-lenis-prevent-horizontal` funziona perché Lenis 1.3 calcola l'orientamento da ogni singolo gesto.
 - P3b: le polaroid diventano link alla scheda del capo; la scheda mostra i campi del cartellino (`src/data/capi.ts`).
+- P4: impaginazione di Vendi a noi descritta in `docs/testi.md`. Da decidere allora:
+  - Titoli sulle foto: carta, non blu (eccezione alla regola dei titoli).
+  - Contrasto del pulsante: la scritta carta su vermiglio vale 3,55:1, quindi va scritta grande, almeno 24 px o 19 px in grassetto.
+  - Mobile: il riferimento mostra solo il desktop.

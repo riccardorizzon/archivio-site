@@ -3,6 +3,7 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import MenuDrawer from '../components/MenuDrawer.astro';
 import Footer from '../components/Footer.astro';
+import Tenda from '../components/Tenda.astro';
 
 interface Props {
 	title?: string;
@@ -15,6 +16,15 @@ const { title, description = 'Boudoir Archive — capi vintage e di designer.' }
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<!-- Tenda: decisa qui, prima del primo disegno, così non lampeggia. Solo alla prima pagina della sessione (per scheda) e mai con movimento ridotto; se sessionStorage non è disponibile, niente tenda. -->
+		<script is:inline>
+			try {
+				if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !sessionStorage.getItem('tenda')) {
+					sessionStorage.setItem('tenda', '1');
+					document.documentElement.classList.add('tenda');
+				}
+			} catch {}
+		</script>
 		<title>{title ? `${title} — Boudoir Archive` : 'Boudoir Archive'}</title>
 		<meta name="description" content={description} />
 		<!-- Icona: la «b» del marchio su vermiglio. Le PNG piccole hanno il tratto ispessito per restare leggibili a 16 px. -->
@@ -26,6 +36,7 @@ const { title, description = 'Boudoir Archive — capi vintage e di designer.' }
 		<link rel="preload" as="font" type="font/woff2" href="/fonts/roboto-mono-latin-wght-normal.woff2" crossorigin />
 	</head>
 	<body class="min-h-svh flex flex-col">
+		<Tenda />
 		<a
 			href="#contenuto"
 			class="etichetta sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-carta focus:px-4 focus:py-3"
