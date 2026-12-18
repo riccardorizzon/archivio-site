@@ -5,7 +5,7 @@
   "assets": {
     "directory": "./dist"
   },
-  // Indirizzi workers.dev spenti finché il sito non è protetto o non ha il suo dominio.
-  "workers_dev": false,
+  // workers.dev acceso e pubblico il 18/12, su richiesta: link temporaneo per le prove. Da spegnere o proteggere prima del lancio.
+  "workers_dev": true,
   "preview_urls": false
 }
