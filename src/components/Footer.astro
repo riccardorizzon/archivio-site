@@ -15,59 +15,66 @@ const legali = ['Termini e condizioni', 'Privacy Policy', 'Cookie Policy', 'Pref
 ---
 
 {/*
-	Newsletter: layout da `reference /reference posizioni between us.png` — foto a sinistra, testo e form a destra sulla carta.
+	Newsletter: foto intera a sinistra (1/4, a filo bordo, senza cornice); testo e form nei 3/4. Reference posizioni/testi del 17/12.
 	Foto: `reference /reference between us.JPG` → `src/assets/foto/between-us.jpg`. Testi: `reference SOLO TESTO newsletter.png`.
 	Sotto i 768 px: foto sopra, testo sotto.
 */}
 <section id="newsletter" aria-labelledby="titolo-newsletter" class="bg-carta">
-	{/* overflow-hidden: durante lo slide laterale foto e testo non escono dalla griglia. */}
-	<div class="grid overflow-hidden md:grid-cols-2">
-		<div class="overflow-hidden">
+	{/*
+		Da md: foto 1/4 a filo bordo sinistro, alta quanto il testo fino al footer
+		(object-cover, fuoco sulla modella). Mobile: foto sopra a tutta larghezza.
+	*/}
+	<div class="grid overflow-hidden md:grid-cols-4 md:items-stretch">
+		<div class="relative overflow-hidden md:col-span-1 md:min-h-full">
+			{/* Su mobile tiene l'altezza; da md l'altezza la detta la colonna testo. */}
+			<div class="aspect-[4/5] md:hidden" aria-hidden="true"></div>
 			<Image
 				src={fotoBetween}
 				alt=""
-				widths={[480, 720, 960, 1200, 1600, 2400]}
-				sizes="(min-width: 768px) 50vw, 100vw"
+				widths={[480, 720, 960, 1200, 1600]}
+				sizes="(min-width: 768px) 25vw, 100vw"
 				data-newsletter-foto
-				class="aspect-[4/5] h-full w-full object-cover object-[50%_20%] md:aspect-auto md:min-h-[32rem] will-change-transform"
+				class="absolute inset-0 size-full object-cover object-[42%_20%] will-change-transform"
 			/>
 		</div>
-		<div data-newsletter-copy class="flex flex-col justify-center px-5 py-20 will-change-transform md:px-10 md:py-32 lg:px-16">
-			{/* Testi da `reference /reference SOLO TESTO newsletter.png` (17/12). */}
-			<h2 id="titolo-newsletter" lang="en" class="text-[2rem] md:text-[3rem]">The Boudoir Circle</h2>
-			<p class="mt-6 max-w-md text-[1.125rem] text-inchiostro md:text-[1.1875rem]">Scopri in anteprima le nuove acquisizioni di Boudoir, accedi a offerte riservate e ricevi inviti esclusivi ai nostri eventi.</p>
-			{/* Servizio da scegliere: finché manca, il modulo non invia nulla e nessun indirizzo esce dal browser. */}
-			<form class="mt-10 w-full max-w-md" onsubmit="return false">
-				<label class="block border-b border-inchiostro">
-					<span class="sr-only">Indirizzo e-mail</span>
-					<input
-						type="email"
-						name="email"
-						autocomplete="email"
-						placeholder="Indirizzo e-mail"
-						class="w-full bg-transparent py-3 text-[1.125rem] outline-offset-4 placeholder:text-grafite"
-					/>
-				</label>
-				<label class="mt-6 flex items-end gap-3 border-b border-inchiostro">
-					<span class="shrink-0 py-3 text-[1.125rem] text-inchiostro" aria-hidden="true">+39</span>
-					<span class="sr-only">Numero di telefono</span>
-					<input
-						type="tel"
-						name="telefono"
-						autocomplete="tel-national"
-						inputmode="tel"
-						placeholder="Numero di telefono"
-						class="w-full bg-transparent py-3 text-[1.125rem] outline-offset-4 placeholder:text-grafite"
-					/>
-				</label>
-				<p class="mt-3 text-base text-grafite">Lascia uno o entrambi i tuoi recapiti.</p>
-				<label class="mt-8 flex items-start gap-3 text-base text-inchiostro">
-					<input type="checkbox" name="consenso" class="mt-1 size-4 shrink-0 accent-blu" />
-					<span>Acconsento a ricevere comunicazioni promozionali secondo quanto previsto dalla Privacy Policy.</span>
-				</label>
-				<button type="submit" disabled lang="en" class="mt-8 flex w-full items-center justify-center bg-blu py-4 text-[1.0625rem] font-medium tracking-[0.01em] text-carta disabled:opacity-40">Join the Circle</button>
-				<p class="segnaposto mt-5">Segnaposto · servizio newsletter</p>
-			</form>
+		{/* Da lg: testo nel riquadro disegnato dall'utente il 17/12 (14% della colonna a sinistra, 26% a destra, ~650 px a 1440).
+			min-h: la foto resta alta come prima (770 px a 1440); senza, il testo più largo la accorciava. */}
+		<div data-newsletter-copy class="flex flex-col justify-center px-5 py-12 will-change-transform md:col-span-3 md:items-start md:pl-8 md:pr-[22%] md:py-16 lg:min-h-[42.75rem] lg:pl-[14%] lg:pr-[26%] lg:py-20">
+			<div class="w-full max-w-[22rem] md:max-w-[26rem] lg:max-w-[40rem]">
+				<h2 id="titolo-newsletter" lang="en" class="text-[1.25rem] leading-[1.15] tracking-[0.04em] md:text-[1.75rem] lg:text-[2.1rem]">The Boudoir Circle</h2>
+				<p class="mt-4 text-[0.8rem] leading-[1.6] text-inchiostro">Scopri in anteprima le nuove acquisizioni di Boudoir, accedi a offerte riservate e ricevi inviti esclusivi ai nostri eventi.</p>
+				<form class="mt-7" onsubmit="return false">
+					<label class="block border-b border-inchiostro">
+						<span class="sr-only">Indirizzo e-mail</span>
+						<input
+							type="email"
+							name="email"
+							autocomplete="email"
+							placeholder="Indirizzo e-mail"
+							class="w-full bg-transparent py-2.5 text-[0.8rem] outline-offset-4 placeholder:text-grafite tracking-[0.02em]"
+						/>
+					</label>
+					<label class="mt-3 flex items-end gap-3 border-b border-inchiostro">
+						<span class="shrink-0 py-2.5 text-[0.8rem] text-inchiostro tracking-[0.02em]" aria-hidden="true">+39</span>
+						<span class="sr-only">Numero di telefono</span>
+						<input
+							type="tel"
+							name="telefono"
+							autocomplete="tel-national"
+							inputmode="tel"
+							placeholder="Numero di telefono"
+							class="w-full bg-transparent py-2.5 text-[0.8rem] outline-offset-4 placeholder:text-grafite tracking-[0.02em]"
+						/>
+					</label>
+					<p class="mt-2 text-[0.7rem] leading-relaxed text-grafite tracking-[0.02em]">Lascia uno o entrambi i tuoi recapiti.</p>
+					<label class="mt-5 flex items-start gap-3 text-[0.75rem] leading-relaxed text-inchiostro">
+						<input type="checkbox" name="consenso" class="mt-0.5 size-3.5 shrink-0 accent-blu" />
+						<span>Acconsento a ricevere comunicazioni promozionali secondo quanto previsto dalla Privacy Policy.</span>
+					</label>
+					<button type="submit" disabled lang="en" class="mt-6 flex w-full max-w-sm items-center justify-center bg-blu py-2.5 text-[0.8rem] font-medium tracking-[0.06em] text-carta disabled:opacity-40">Join the Circle</button>
+					<p class="segnaposto mt-5">Segnaposto · servizio newsletter</p>
+				</form>
+			</div>
 		</div>
 	</div>
 </section>
